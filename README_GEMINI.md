@@ -20,7 +20,8 @@ indian-rent-control-drafting/
 │   ├── verifier/verifier.md
 │   ├── refiner/refiner.md
 │   └── overseer/overseer.md
-├── skills/ (state exemplars + case-type templates)                   ← case-type templates (unchanged)
+├── skills/                          ← case-type templates (unchanged)
+├── state-config/exemplars/          ← State Rent Control Act exemplars (unchanged)
 ├── .gemini/                         ← NEW · Gemini CLI commands
 │   └── commands/
 │       ├── reader.toml
@@ -64,7 +65,7 @@ source ~/.zshrc
 
 ```
 <case-folder>/
-├── case-config.md + state-config.md           ← advocate-supplied (required)
+├── case-config.md                   ← advocate-supplied (required)
 ├── laws/                            ← put required statute PDFs here
 └── <documents>.pdf                  ← case documents
 ```
@@ -107,11 +108,13 @@ Should produce `<case-folder>/case-facts.md` with annexure mapping + missing-law
 | What you are running | Where your data goes |
 |---|---|
 | The pipeline TOMLs + agent specs + your case folder | **Your laptop only.** Plain files on disk. |
-| **What Gemini sees** (case documents you let it read · your prompts) | **Google's Gemini servers.** Paid tier: NOT used for training. Free tier: MAY be used for training. |
+| **What Gemini sees** (case documents you let it read · your prompts) | **Google's Gemini servers.** Case documents you load are sent to the AI model you use (Gemini or Claude), which sees real names, numbers, and figures. Paid tier: NOT used for training. Free tier: MAY be used for training. |
+
+The `[Placeholder]` labels in `case-facts.md` are a drafting aid, **not** a privacy control. If client confidentiality requires it, remove or mask client identifiers before loading documents (the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository can be used by hand as an optional manual step).
 
 **Decision rule for client data:**
 
-- ✅ **Local Ollama** (use the bundled `ailawfirm-india` CLI with `"ai_provider": "ollama"`) → real client matters under BCI Rule 17
+- ✅ **Local Ollama / self-hosted local model** (if you configure a local model client) → real client matters under BCI Rule 17
 - ✅ **Gemini paid tier** → drafting templates, study, mock matters, public-record matters with client consent
 - ❌ **Gemini free tier** → never for any client work
 - ❌ **Any cloud LLM** for client data without client consent + DPA → breach of BCI Rule 17 + Advocates Act §35
@@ -157,7 +160,7 @@ Check at [Google AI Studio billing](https://aistudio.google.com/app/billing). If
 | Aspect | `.claude-plugin/` | `.gemini/` |
 |---|---|---|
 | File format | Markdown with YAML frontmatter | TOML |
-| Context file | `CLAUDE.md` | `GEMINI.md` |
+| Context / Manifest | `.claude-plugin/plugin.json` | `GEMINI.md` |
 | Agent invocation | Via Claude's Agent tool | Via slash command |
 | Argument passing | Claude's prompt body | `{{args}}` substitution |
 | Discovery | Claude reads `.claude-plugin/` | Gemini reads `.gemini/` |

@@ -17,10 +17,10 @@
 | Section | Ground | Summary |
 |---|---|---|
 | 20(2)(a) | Non-payment of rent | Default for 4 months despite notice of demand |
-| 20(2)(b) | Sub-letting | Without landlord's written consent |
-| 20(2)(c) | Misuser | Use for purpose other than that for which let |
-| 20(2)(d) | Acts of waste / damage | By tenant |
-| 20(2)(e) | Nuisance / annoyance | By tenant or person residing with tenant |
+| 20(2)(b) | Substantial damage | Tenant has wilfully caused or permitted to be caused substantial damage to the building |
+| 20(2)(c) | Unauthorised structural alteration | Without landlord's written permission, made construction/structural alteration likely to diminish value/utility or disfigure it |
+| 20(2)(d) | Inconsistent purpose / nuisance | Act inconsistent with purpose for which admitted to tenancy or creating nuisance |
+| 20(2)(e) | Sub-letting | Sub-letting whole or part of building in contravention of Section 25 without landlord's written consent |
 | 20(2)(f) | Acquisition of alternate accommodation | Tenant has acquired suitable alternate residential / commercial accommodation |
 | 20(2)(g) | Structural alteration | Without landlord's written consent |
 | 20(4) | Tenant deposit defence | One-time defence: tenant may deposit entire arrears + interest + costs on first hearing → suit dismissed (one-time-only) |

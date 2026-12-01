@@ -1,19 +1,19 @@
 ---
 name: _drafting_common
-description: Shared reference for all 11 rent-control / landlord-tenant case-type drafting skills. Holds the anti-pollution rules, the rent-control privacy firewall protocol (party names + premises descriptions + monthly-rent figures + notice references + Rent Controller / Court of Small Causes case-numbers + previous-order references substituted with placeholders before downstream AI processing; real-value re-substitution local-only in the Refiner step), the AI-style-marker blacklist, citation discipline, Transfer of Property Act 1882 Sections 105-117 general law of lease, Section 106 termination notice discipline, Section 111 determination-of-lease discipline, the doctrine of statutory tenancy and heritability under Damadilal v. Parashram (1976) 4 SCC 645 and Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683, the Section 14(1)(e) Delhi Rent Control Act 1958 bona-fide personal need framework with Ragavendra Kumar v. Firm Prem Machinary (2000) 1 SCC 679 and Akhileshwar Kumar v. Mustaqim (2003) 1 SCC 75, the Section 25B Delhi Rent Control Act summary procedure for bona-fide need, the sub-tenancy doctrine under Resham Singh v. Raghbir Singh (1999) 7 SCC 263, the standard-rent / fair-rent fixation methodology, the rent-deposit framework under Section 8 Maharashtra Rent Control Act 1999 / Section 27 Delhi Rent Control Act 1958, the pagdi system jurisprudence under Section 56 Maharashtra Rent Control Act 1999, the Code of Civil Procedure 1908 Order VI Rule 15 verification discipline, the Limitation Act 1963 framework for rent-control suits, and the Bharatiya Sakshya Adhiniyam 2023 transition. NOT invoked directly — referenced from every case-type skill in this plugin.
+description: Shared reference for all 11 rent-control / landlord-tenant case-type drafting skills. Holds the anti-pollution rules, placeholder-labelling drafting conventions and honest privacy disclosure (case documents loaded are sent to the AI model, which sees real names, numbers, and figures; [Placeholder] labels in case-facts.md are a drafting aid, not a privacy control), the AI-style-marker blacklist, citation discipline, Transfer of Property Act 1882 Sections 105-117 general law of lease, Section 106 termination notice discipline, Section 111 determination-of-lease discipline, the doctrine of statutory tenancy and heritability under Damadilal v. Parashram (1976) 4 SCC 645 and Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683, the Section 14(1)(e) Delhi Rent Control Act 1958 bona-fide personal need framework with Ragavendra Kumar v. Firm Prem Machinary (2000) 1 SCC 679 and Akhileshwar Kumar v. Mustaqim (2003) 1 SCC 75, the Section 25B Delhi Rent Control Act summary procedure for bona-fide need, the sub-tenancy doctrine under Resham Singh v. Raghbir Singh (1999) 7 SCC 263, the standard-rent / fair-rent fixation methodology, the rent-deposit framework under Section 8 Maharashtra Rent Control Act 1999 / Section 27 Delhi Rent Control Act 1958, the pagdi system jurisprudence under Section 56 Maharashtra Rent Control Act 1999, the Code of Civil Procedure 1908 Order VI Rule 15 verification discipline, the Limitation Act 1963 framework for rent-control suits, and the Bharatiya Sakshya Adhiniyam 2023 transition. NOT invoked directly — referenced from every case-type skill in this plugin.
 allowed-tools: Read
 ---
 
 # `_drafting_common` — shared rent-control drafting infrastructure
 
-## Privacy firewall
+## Privacy firewall and placeholder labelling
 
-Rent-control pleadings routinely contain highly sensitive material — full names of landlord and tenant family members, premises addresses, monthly-rent figures, rent-deposit account numbers, Section 106 TPA notice references, Rent Controller / Court of Small Causes case-numbers, previous-order references, and any documentary exhibits filed by the parties. The plugin's privacy discipline:
+Rent-control pleadings routinely contain highly sensitive material — full names of landlord and tenant family members, premises addresses, monthly-rent figures, rent-deposit account numbers, Section 106 TPA notice references, Rent Controller / Court of Small Causes case-numbers, previous-order references, and any documentary exhibits filed by the parties. How the pipeline handles this data:
 
-1. **Reader** substitutes every real party name, every real premises description, every real monthly-rent figure, every real notice reference, every real Rent Controller / Court of Small Causes / Rent Authority case-number, every real previous-order reference, and every real bank account / deposit receipt reference with structural placeholders before downstream processing.
-2. The placeholder → real-value mapping is stored in the header of `case-facts.md` on the user's local machine **only**.
-3. **Format / Drafter / Verifier / Overseer** operate **only** on placeholder-substituted content. The underlying AI runtime never holds raw party names, premises descriptions, or rent figures.
-4. **Refiner** re-substitutes real values into the final `.docx`, strictly on the user's machine.
+1. **Case documents you load into the case folder are sent to the AI model you use** (Claude or Gemini), and the model sees real names, numbers, and figures.
+2. **Reader** labels party names, premises descriptions, monthly-rent figures, notice references, case-numbers, previous-order references, and bank account / deposit receipt references with structural `[Placeholder]` tags in `case-facts.md` and records the mapping in the header of `case-facts.md`. Those `[Placeholder]` labels are a **drafting aid, NOT a privacy control** — downstream agents (Format, Drafter, Verifier, Refiner, Overseer) read `case-facts.md` (including its header) and therefore also see real values.
+3. If confidentiality requires it, **remove or mask client identifiers before loading documents** into the case folder; the separate `pseudonymisation-gateway` repository can be used by hand for that as an optional manual step.
+4. **Refiner** substitutes the mapped values from `case-facts.md` into `draft-v2.md` and `draft-v2.docx`.
 5. `.gitignore` excludes `case-facts.md` and `case-config.md` so they cannot be committed accidentally.
 
 ## AI-style-marker blacklist
@@ -36,7 +36,7 @@ Headline cases the Verifier scans for fabrication:
 - *Damadilal v. Parashram* (1976) 4 SCC 645 — statutory tenancy is heritable
 - *Gian Devi Anand v. Jeevan Kumar* (1985) 2 SCC 683 — extension of heritability of statutory tenancy to commercial premises (Constitution Bench)
 - *Ragavendra Kumar v. Firm Prem Machinary* (2000) 1 SCC 679 — landlord is the best judge of his own requirement under Section 14(1)(e) Delhi Rent Control Act 1958
-- *Akhileshwar Kumar v. Mustaqim* (2003) 1 SCC 75 — bona-fide personal need; tenant's comparative hardship under Section 14(6); ingredients
+- *Akhileshwar Kumar v. Mustaqim* (2003) 1 SCC 75 — bona-fide personal need; landlord's choice among premises and comparative hardship considerations
 - *Resham Singh v. Raghbir Singh* (1999) 7 SCC 263 — sub-tenancy ground; proof and inference
 - *Joginder Pal v. Naval Kishore Behal* (2002) 5 SCC 397 — bona-fide need including for relatives carrying on business
 - *Sait Nagjee Purushotham & Co. Ltd. v. Vimalabai Prabhulal* (2005) 8 SCC 252 — bona-fide need; landlord's choice of premises
@@ -82,7 +82,7 @@ The ground of *bona-fide personal need* (variously named — bona-fide requireme
 3. The landlord has no other reasonably suitable residential accommodation
 4. The need is bona-fide (genuine, not a cloak for a higher rent / a sale, not a tactical eviction)
 
-Per *Ragavendra Kumar v. Firm Prem Machinary* (2000) 1 SCC 679 — the landlord is the best judge of his own requirement; the Court does not sit in judgment over the wisdom of the landlord's choice of premises. Per *Akhileshwar Kumar v. Mustaqim* (2003) 1 SCC 75 — the Court must, however, consider the comparative hardship of the tenant under Section 14(6) and similar provisions. Per *Sait Nagjee Purushotham & Co. Ltd. v. Vimalabai Prabhulal* (2005) 8 SCC 252 — the landlord's choice of which premises to occupy among multiple owned is his alone.
+Per *Ragavendra Kumar v. Firm Prem Machinary* (2000) 1 SCC 679 — the landlord is the best judge of his own requirement; the Court does not sit in judgment over the wisdom of the landlord's choice of premises. Per *Akhileshwar Kumar v. Mustaqim* (2003) 1 SCC 75 — the landlord's choice of premises must be respected where bona fide (and in States whose statute includes a comparative-hardship clause, such as Section 16(2) MRC Act 1999, the Court weighs comparative hardship; note that under Section 14(6) DRC Act 1958, a landlord who acquired the premises by transfer cannot apply under Section 14(1)(e) for 5 years from acquisition). Per *Sait Nagjee Purushotham & Co. Ltd. v. Vimalabai Prabhulal* (2005) 8 SCC 252 — the landlord's choice of which premises to occupy among multiple owned is his alone.
 
 ## Section 25B Delhi Rent Control Act — summary procedure for bona-fide need
 
@@ -153,7 +153,6 @@ Post the Commercial Courts Act 2015 amendment, every pleading must additionally 
 |---|---|---|
 | Suit for recovery of arrears of rent | Article 52 | 3 years from when the arrears become due |
 | Suit for recovery of mesne profits | Article 51 | 3 years from when the profits are received by the person in wrongful possession |
-| Suit by mortgagee for possession of immovable property | Article 61 | 12 years from when the mortgagee becomes entitled to possession |
 | Eviction petition under State Rent Control Act | State Act prescribed (typically no limitation; the cause of action runs from the date of default / notice / accrual of ground) | — |
 | Appeal under State Rent Control Act | State Act prescribed (typically 30 days from order; extendable on sufficient cause) | — |
 | Revision under State Rent Control Act / Article 227 Constitution / Section 115 CPC | 90 days (revision) / reasonable time (Article 227); some State Acts prescribe a shorter period | — |
@@ -181,7 +180,7 @@ pandoc draft-v1.md -o draft-v1.docx \
   --from=markdown+pipe_tables+raw_tex
 ```
 
-The Drafter MUST use the shipped reference.docx or a per-case override. NEVER auto-generate a fresh one (that produces v0.1.0 render defects — title not bold, section headers left-aligned, tables wrapping). Filename convention: `<case-type>_draft-v<N>_<YYYY-MM-DD>.docx`. Never overwrite an existing draft.
+The Drafter MUST use the shipped reference.docx or a per-case override. NEVER auto-generate a fresh one (that produces v0.1.0 render defects — title not bold, section headers left-aligned, tables wrapping). Use the fixed stage filenames (`draft-v1.{md,docx}`, `draft-v2.{md,docx}`, `final-draft.{md,docx}`, etc. per the output-pairing map below), updating in place via `pair_md_to_docx.sh`.
 
 ## PIPELINE-OPTIONALITY (load-bearing — advocate-cost discipline)
 

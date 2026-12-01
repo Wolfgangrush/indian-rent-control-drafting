@@ -24,7 +24,7 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 >
 > This software generates assistive drafts and suggestions only. Every legal claim, citation, statute reference, procedural step, deadline calculation, and ground of relief must be independently verified by a qualified human practitioner before filing, advising a client, or relying on the output. The publisher accepts no liability for outputs used without verification.
 
-> 🛡️ **Privacy primitive — Reader agent invokes the gateway:** This drafting plugin's **Reader agent** (the first agent in the 6-agent pipeline) calls [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) (MIT · wolfgang_rush) on the user's case folder BEFORE any cloud-LLM call. Real client names · government IDs · case numbers · phone numbers · currency amounts are replaced with placeholders (`[PERSON_1]` · `[AADHAAR_1]` · `[CASE_NO_1]` · etc.) in a session-scoped in-memory token map that never touches disk. Downstream agents (Format · Drafter · Verifier · Refiner) work entirely on the sanitized text. The **Overseer agent** (the final agent) calls `desanitize()` to restore real values in the final pleading before it reaches the file system. Cloud LLM vendors never see your client's real PII.
+> 🛡️ **Privacy and confidentiality — read before loading client files:** No pseudonymisation gateway is called automatically by this plugin. Any case documents you load into the case folder are sent to the AI model you use (Anthropic Claude or Google Gemini), and the model sees real names, numbers, and figures. The `[Placeholder]` labels in `case-facts.md` are a drafting aid, **not** a privacy control. If client confidentiality requires it, remove or mask client identifiers before loading documents into the case folder — you can use the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository by hand as an optional manual step before running the pipeline.
 
 
 ---
@@ -57,14 +57,14 @@ Visit the live site: [wolfgangrush.github.io](https://wolfgangrush.github.io)
 
 This plugin lets an Indian advocate, sitting inside the Claude Desktop application or running Claude Code (CLI), point at a case folder on disk and obtain a complete rent-control / landlord-tenant pleading in `.docx` form — Cause Title with the correct forum nomenclature, Statutory Opening invoking the applicable State Rent Control Act provision, Prelude, Facts paragraphs with the rent-history chronology and the eviction-ground-specific factual matrix, Grounds rooted in statute and Supreme Court authority, Prayer in the case-type-specific form, Verification block under Order VI Rule 15 CPC, Counsel block, Index, Synopsis, List of Annexures, and Accompanying Applications — sourced from a `case-config.md` file the user places in the case folder and a `state-config/exemplars/<state>.md` exemplar.
 
-The pipeline is six agents running in sequence:
+The pipeline has three required drafting stages (default exit point: Stage 3, Drafter outputting `draft-v1.docx`) followed by three **optional** QC stages:
 
-1. **Reader** — extracts case-facts (parties, tenancy origin, rent payment history, statutory-notice trajectory, ground-specific factual matrix, prior proceedings, standing of the Petitioner, jurisdiction, limitation, court fee) from the case folder with a per-document audit log, and applies the **rent-control-specific privacy firewall** (every party name, premises description, monthly-rent figure, statutory-notice reference, previous-petition number, Rent Controller / Court of Small Causes order reference, and bank account / rent-deposit receipt substituted with structural placeholders before downstream AI processing).
+1. **Reader** — extracts case-facts (parties, tenancy origin, rent payment history, statutory-notice trajectory, ground-specific factual matrix, prior proceedings, standing of the Petitioner, jurisdiction, limitation, court fee) from the case folder with a per-document audit log, and labels party names, premises descriptions, monthly-rent figures, statutory-notice references, previous-petition numbers, Rent Controller / Court of Small Causes order references, and bank account / rent-deposit receipts with structural `[Placeholder]` tags in `case-facts.md` as a drafting aid (not a privacy control).
 2. **Format** — loads the case-type skill template, reads `case-config.md` and the relevant State exemplar, and pre-substitutes the applicable State Rent Control Act + forum nomenclature (Court of Small Causes / Rent Controller / Civil Judge as Rent Controller / Rent Authority / Rent Tribunal / Prescribed Authority) + relevant statutory opening + court-fee framework + Section 106 TPA notice discipline (or its State-Act-displaced equivalent per *V. Dhanapal Chettiar*) + applicable rent-deposit / standard-rent fixation framework into a `format-shell.md`.
-3. **Drafter** — writes the actual pleading: Cause Title + Statutory Opening + Prelude + Facts (rent-history chronology + ground-specific matrix) + Grounds + Prayer + Verification + Counsel block + Index + Synopsis + List of Annexures + Accompanying Applications, in the formal Indian pleading register.
-4. **Verifier** — anti-hallucination firewall **plus** Section 106 TPA notice / *V. Dhanapal Chettiar* State-Act-displacement check **plus** State Rent Control Act eviction-ground ingredient check **plus** bona-fide personal need framework check (*Ragavendra Kumar* + *Akhileshwar Kumar* + *Sait Nagjee Purushotham* + *Joginder Pal*) **plus** Section 25B Delhi Rent Control Act summary-procedure ingredient check (where applicable) **plus** sub-tenancy ingredient check (*Resham Singh*) **plus** *Damadilal* / *Gian Devi Anand* statutory-tenancy heritability discipline check **plus** standard-rent / fair-rent fixation methodology cross-foot **plus** rent-deposit framework check **plus** Section 11(4) MRC Act / equivalent interim-deposit application discipline **plus** Limitation Act discipline **plus** pagdi-system Section 56 MRC Act discipline (Maharashtra) **plus** jurisdiction-and-pecuniary-jurisdiction cross-foot **plus** court-fee cross-foot **plus** Order VI Rule 15 CPC verification discipline **plus** Bharatiya Sakshya Adhiniyam 2023 transition.
-5. **Refiner** — applies Verifier flags, polishes language to formal Indian pleading register (*"It is most respectfully submitted that"*, *"The Petitioner is constrained to approach this Hon'ble Court"*, *"By reason of the matters aforesaid"*, *"In the premises aforesaid"*), enforces internal numbering and Annexure cross-reference consistency, strips AI-style markers, and re-substitutes real party names, real premises descriptions, real monthly-rent figures, real statutory-notice dates, and real previous-petition references into the final `.docx` (strictly on the user's local machine).
-6. **Overseer** — reads the polished draft with an opposing-party / opposing-counsel lens (tenant in eviction / landlord in standard-rent / sub-tenant / statutory-tenant heir / Registry refusing presentation on jurisdiction / court-fee / verification grounds). Flags attackable bona-fide need infirmities, sub-tenancy infirmities, Section 106 TPA notice infirmities, summary-procedure infirmities, standard-rent computation infirmities, rent-deposit infirmities, Limitation Act infirmities, and Order VI Rule 15 CPC verification infirmities.
+3. **Drafter** — writes the actual pleading (`draft-v1.md` + `draft-v1.docx`): Cause Title + Statutory Opening + Prelude + Facts (rent-history chronology + ground-specific matrix) + Grounds + Prayer + Verification + Counsel block + Index + Synopsis + List of Annexures + Accompanying Applications, in the formal Indian pleading register. *(Default exit point for routine pleadings.)*
+4. **Verifier** *(optional QC)* — anti-hallucination firewall **plus** Section 106 TPA notice / *V. Dhanapal Chettiar* State-Act-displacement check **plus** State Rent Control Act eviction-ground ingredient check **plus** bona-fide personal need framework check (*Ragavendra Kumar* + *Akhileshwar Kumar* + *Sait Nagjee Purushotham* + *Joginder Pal*) **plus** Section 25B Delhi Rent Control Act summary-procedure ingredient check (where applicable) **plus** sub-tenancy ingredient check (*Resham Singh*) **plus** *Damadilal* / *Gian Devi Anand* statutory-tenancy heritability discipline check **plus** standard-rent / fair-rent fixation methodology cross-foot **plus** rent-deposit framework check **plus** Section 11(4) MRC Act / equivalent interim-deposit application discipline **plus** Limitation Act discipline **plus** pagdi-system Section 56 MRC Act discipline (Maharashtra) **plus** jurisdiction-and-pecuniary-jurisdiction cross-foot **plus** court-fee cross-foot **plus** Order VI Rule 15 CPC verification discipline **plus** Bharatiya Sakshya Adhiniyam 2023 transition.
+5. **Refiner** *(optional QC)* — applies Verifier flags, polishes language to formal Indian pleading register (*"It is most respectfully submitted that"*, *"The Petitioner is constrained to approach this Hon'ble Court"*, *"By reason of the matters aforesaid"*, *"In the premises aforesaid"*), enforces internal numbering and Annexure cross-reference consistency, strips AI-style markers, and substitutes mapped values from `case-facts.md` into `draft-v2.md` and `draft-v2.docx`.
+6. **Overseer** *(optional QC)* — reads the polished draft with an opposing-party / opposing-counsel lens (tenant in eviction / landlord in standard-rent / sub-tenant / statutory-tenant heir / Registry refusing presentation on jurisdiction / court-fee / verification grounds). Flags attackable bona-fide need infirmities, sub-tenancy infirmities, Section 106 TPA notice infirmities, summary-procedure infirmities, standard-rent computation infirmities, rent-deposit infirmities, Limitation Act infirmities, and Order VI Rule 15 CPC verification infirmities, and outputs `opposing-notes.md` and `final-draft.docx`.
 
 The output is what an advocate would put before the Court of Small Causes / Rent Controller / Civil Judge as Rent Controller / Rent Authority / Rent Tribunal / Prescribed Authority — **not a template. Not a checklist. A pleading** — ready for the advocate's review, professional verification, signature, court-fee stamping, and filing.
 
@@ -76,7 +76,7 @@ The plugin ships with eleven case-type skills, each covering a distinct rent-con
 
 ### 1. `eviction-non-payment-of-rent-draft`
 
-**Statutory authority:** Section 15 + Section 16(1)(a) Maharashtra Rent Control Act 1999 · Section 14(1)(a) Delhi Rent Control Act 1958 · Section 21(1) UP Urban Buildings Act 1972 (with Section 20 bar) · Section 27(2)(a) Karnataka Rent Act 2001 · Section 6(1)(a) West Bengal Premises Tenancy Act 1997 · Section 11 Tamil Nadu 2017 Act · Section 10(2)(i) AP / Telangana Buildings Act 1960. Anchor case: *Hiralal Kapur v. Prabhu Choudhury* (1988) 2 SCC 172. **Use case:** landlord seeks eviction of tenant for default in payment of rent for the prescribed continuous period despite statutory notice. **Output:** complete Eviction Petition with arrears-period chronology, statutory-notice trajectory recital, non-compliance pleading within the prescribed 30-day window, accompanying Section 11(4) MRC Act 1999 / equivalent interim-deposit application.
+**Statutory authority:** Section 15 Maharashtra Rent Control Act 1999 · Section 14(1)(a) Delhi Rent Control Act 1958 · Section 20(2)(a) read with Section 20(1) UP Urban Buildings Act 1972 · Section 27(2)(a) Karnataka Rent Act 2001 · Section 6(1)(a) West Bengal Premises Tenancy Act 1997 · Section 21(2)(b) Tamil Nadu 2017 Act · Section 10(2)(i) AP / Telangana Buildings Act 1960. Anchor case: *Hiralal Kapur v. Prabhu Choudhury* (1988) 2 SCC 172. **Use case:** landlord seeks eviction of tenant for default in payment of rent for the prescribed continuous period despite statutory notice. **Output:** complete Eviction Petition with arrears-period chronology, statutory-notice trajectory recital, non-compliance pleading within the governing statutory cure window (90 days under s.15 MRC Act / 2 months under s.14(1)(a) DRC Act & s.27(2)(a) KRA / 1 month under s.20(2)(a) UP Act / per State Act), accompanying Section 11(4) MRC Act 1999 / equivalent interim-deposit application.
 
 ### 2. `eviction-bona-fide-personal-need-draft`
 
@@ -84,7 +84,7 @@ The plugin ships with eleven case-type skills, each covering a distinct rent-con
 
 ### 3. `eviction-nuisance-damage-draft`
 
-**Statutory authority:** Section 16(1)(c)(d) Maharashtra Rent Control Act 1999 · Section 14(1)(j)(k) Delhi Rent Control Act 1958 · Section 27(2)(d)(e) Karnataka Rent Act 2001 · Section 6(1)(b)(o) West Bengal Premises Tenancy Act 1997 · Section 10(2)(iii)(iv)(v) AP / Telangana Act. **Use case:** landlord seeks eviction for nuisance / annoyance to neighbours OR damage / impairment to value or utility of premises. **Output:** complete Eviction Petition with date-wise particulars of incidents + police complaint annexures + neighbour affidavits + cost-of-repair estimates + photographic evidence framework.
+**Statutory authority:** Section 16(1)(c)(d) Maharashtra Rent Control Act 1999 · Section 14(1)(j)(k) Delhi Rent Control Act 1958 · Section 27(2)(d)(e) Karnataka Rent Act 2001 · Section 6(1) West Bengal Premises Tenancy Act 1997 · Section 10(2)(iii)(iv)(v) AP / Telangana Act. **Use case:** landlord seeks eviction for nuisance / annoyance to neighbours OR damage / impairment to value or utility of premises. **Output:** complete Eviction Petition with date-wise particulars of incidents + police complaint annexures + neighbour affidavits + cost-of-repair estimates + photographic evidence framework.
 
 ### 4. `eviction-sub-letting-without-consent-draft`
 
@@ -112,7 +112,7 @@ The plugin ships with eleven case-type skills, each covering a distinct rent-con
 
 ### 10. `revision-appeal-rent-controller-draft`
 
-**Statutory authority:** Section 34 + Section 35 Maharashtra Rent Control Act 1999 · Section 38 + Section 39 Delhi Rent Control Act 1958 · Section 28 Karnataka Rent Act 2001 · Sections 29-30 West Bengal Premises Tenancy Act 1997 · Section 22 UP Urban Buildings Act 1972 · Section 115 Code of Civil Procedure 1908 · Articles 226 / 227 of the Constitution of India. **Use case:** appeal from the Rent Controller's order to the Rent Control Appellate Bench / District Judge / Appellate Authority constituted under the State Act, OR revision to the High Court on jurisdictional error / error apparent on face of record / perversity. **Output:** complete Memo of Appeal / Revision Memorandum with grounds of appeal / revision, prayer for setting aside the impugned order, accompanying stay application + condonation of delay application where applicable.
+**Statutory authority:** Section 34 + Section 35 Maharashtra Rent Control Act 1999 · Section 38 + proviso to Section 25B(8) Delhi Rent Control Act 1958 (Section 39 omitted by 1988 Amendment) · Section 28 Karnataka Rent Act 2001 · West Bengal Premises Tenancy Act 1997 (CPC appeals / Section 43 Tribunal appeals) · Section 22 UP Urban Buildings Act 1972 · Section 115 Code of Civil Procedure 1908 · Articles 226 / 227 of the Constitution of India. **Use case:** appeal from the Rent Controller's order to the Rent Control Appellate Bench / District Judge / Appellate Authority constituted under the State Act, OR revision to the High Court on jurisdictional error / error apparent on face of record / perversity. **Output:** complete Memo of Appeal / Revision Memorandum with grounds of appeal / revision, prayer for setting aside the impugned order, accompanying stay application + condonation of delay application where applicable.
 
 ### 11. `model-tenancy-act-2021-framework-draft`
 
@@ -129,18 +129,29 @@ The plugin ships with eleven case-type skills, each covering a distinct rent-con
 
 | Agent | What it reads | What it writes | Key rent-control specialisation |
 |---|---|---|---|
-| **`reader`** | Every file in the case folder + the case-type skill's expected exhibits list | `case-facts.md` with per-document audit log + privacy-firewalled placeholder mapping in the header | Privacy firewall — substitutes party names + premises descriptions + monthly-rent figures + statutory-notice references + previous-petition numbers + Rent Controller / Court of Small Causes order references + bank account / rent-deposit receipts before downstream AI processing |
-| **`format`** | `case-facts.md` + `case-config.md` + case-type SKILL.md + `_rent_control_drafting_base` + State exemplar | `format-shell.md` with applicable State Rent Control Act section + forum nomenclature + Section 106 TPA notice position + court-fee + standard-rent / rent-deposit framework pre-substituted | Resolves State Rent Control Act and applicable section per case-type; loads forum nomenclature (Court of Small Causes / Rent Controller / Civil Judge as Rent Controller / Rent Authority / Rent Tribunal / Prescribed Authority); applies *V. Dhanapal Chettiar* (1979) check |
-| **`drafter`** | `case-facts.md` + `format-shell.md` + case-type SKILL.md + `_rent_control_drafting_base` + law PDFs + State exemplar | `draft-v1.md` + `draft-v1.docx` | Writes Cause Title + Statutory Opening + Prelude + Facts (rent-history chronology + ground-specific factual matrix) + Grounds + Prayer + Verification + Counsel block + Index + Synopsis + List of Annexures + Accompanying Applications in formal Indian pleading register; applies *V. Dhanapal Chettiar* discipline |
-| **`verifier`** | `draft-v1.md` + `case-facts.md` + `case-config.md` + law PDFs + State exemplar | `verification-report.md` | Anti-hallucination + Section 106 TPA notice / *V. Dhanapal Chettiar* + State Rent Control Act eviction-ground ingredient check + bona-fide need framework + sub-tenancy ingredient check + *Damadilal* / *Gian Devi Anand* heritability + standard-rent / fair-rent methodology cross-foot + rent-deposit framework + Limitation Act + pagdi Section 56 MRC Act + jurisdiction + court-fee + Order VI Rule 15 CPC verification + BSA 2023 transition |
-| **`refiner`** | `draft-v1.md` + `verification-report.md` + `case-config.md` + `case-facts.md` | `draft-v2.md` + `draft-v2.docx` | Polish to formal Indian pleading register + internal numbering / Annexure cross-reference / defined-term consistency + privacy-firewall reversal (real values re-substituted from local mapping into final `.docx`) + filing-ready output |
-| **`overseer`** | `draft-v2.docx` + `case-facts.md` + `case-config.md` | `opposing-notes.md` + `final-draft.docx` | Opposing-party / Registry critique — bona-fide need infirmities, sub-tenancy infirmities, Section 106 TPA notice infirmities, summary-procedure infirmities, standard-rent computation infirmities, rent-deposit infirmities, Limitation Act infirmities, Order VI Rule 15 CPC verification infirmities |
+| **`reader`** | Every file in the case folder + the case-type skill's expected exhibits list | `case-facts.md` with per-document audit log + `[Placeholder]` mapping in the header | Extracts facts and labels party names + premises descriptions + monthly-rent figures + statutory-notice references + previous-petition numbers + Rent Controller / Court of Small Causes order references + bank account / rent-deposit receipts with structural `[Placeholder]` tags as a drafting aid (not a privacy control) |
+| **`format`** | `case-facts.md` + `case-config.md` + case-type SKILL.md + `_rent_control_drafting_base` + State exemplar | `format-shell.md` with applicable State Rent Control Act section + forum nomenclature + Section 106 TPA notice position + court-fee + standard-rent / rent-deposit framework pre-substituted | Resolves State Rent Control Act and applicable section per case-type; loads forum nomenclature (Court of Small Causes / Rent Controller / Civil Judge as Rent Controller / Rent Authority / Rent Court / Rent Tribunal / Prescribed Authority); applies *V. Dhanapal Chettiar* (1979) check |
+| **`drafter`** | `case-facts.md` + `format-shell.md` + case-type SKILL.md + `_rent_control_drafting_base` + law PDFs + State exemplar | `draft-v1.md` + `draft-v1.docx` *(default exit)* | Writes Cause Title + Statutory Opening + Prelude + Facts (rent-history chronology + ground-specific factual matrix) + Grounds + Prayer + Verification + Counsel block + Index + Synopsis + List of Annexures + Accompanying Applications in formal Indian pleading register; applies *V. Dhanapal Chettiar* discipline |
+| **`verifier`** *(optional QC)* | `draft-v1.md` + `case-facts.md` + `case-config.md` + law PDFs + State exemplar | `verification-report.md` | Anti-hallucination + Section 106 TPA notice / *V. Dhanapal Chettiar* + State Rent Control Act eviction-ground ingredient check + bona-fide need framework + sub-tenancy ingredient check + *Damadilal* / *Gian Devi Anand* heritability + standard-rent / fair-rent methodology cross-foot + rent-deposit framework + Limitation Act + pagdi Section 56 MRC Act + jurisdiction + court-fee + Order VI Rule 15 CPC verification + BSA 2023 transition |
+| **`refiner`** *(optional QC)* | `draft-v1.md` + `verification-report.md` + `case-config.md` + `case-facts.md` | `draft-v2.md` + `draft-v2.docx` | Polish to formal Indian pleading register + internal numbering / Annexure cross-reference / defined-term consistency + placeholder-to-real-value substitution from `case-facts.md` + filing-ready output |
+| **`overseer`** *(optional QC)* | `draft-v2.md` + `draft-v2.docx` + `case-facts.md` + `case-config.md` | `opposing-notes.md` + `final-draft.md` + `final-draft.docx` | Opposing-party / Registry critique — bona-fide need infirmities, sub-tenancy infirmities, Section 106 TPA notice infirmities, summary-procedure infirmities, standard-rent computation infirmities, rent-deposit infirmities, Limitation Act infirmities, Order VI Rule 15 CPC verification infirmities |
 
 ---
 
 ## Installation
 
 This is a Claude-compatible plugin in the Anthropic plugin format. It runs inside the **Claude Desktop application** (available at <https://claude.ai/download>) OR via Claude Code (CLI).
+
+### Prerequisites (for `.docx` rendering)
+
+The output-pairing script (`skills/_rent_control_drafting_base/pair_md_to_docx.sh`) requires:
+
+- **Pandoc** (`pandoc` on PATH)
+- **Python 3** with **`python-docx`** installed:
+
+```bash
+pip install -r requirements.txt
+```
 
 ### Option 1 — Claude Desktop application (easiest)
 
@@ -181,16 +192,15 @@ Suppose you wish to draft an **Eviction Petition on Bona-Fide Personal Need** gr
 ~/Desktop/cases/
 └── eviction-2026-BONA-FIDE-NEED/
     ├── case-config.md              ← declares State + case type + ground + parties
-    ├── inputs/
-    │   ├── tenancy-agreement-or-affidavit-of-oral-tenancy.pdf
-    │   ├── rent-receipts-counterfoils.pdf
-    │   ├── section-106-tpa-notice.pdf
-    │   ├── postal-ad-of-section-106-notice.pdf
-    │   ├── tenant-reply-to-notice.pdf
-    │   ├── landlord-title-document.pdf
-    │   ├── landlord-no-other-accommodation-affidavit.pdf
-    │   ├── redevelopment-notice-from-society.pdf
-    │   └── property-tax-clearance.pdf
+    ├── tenancy-agreement-or-affidavit-of-oral-tenancy.pdf
+    ├── rent-receipts-counterfoils.pdf
+    ├── section-106-tpa-notice.pdf
+    ├── postal-ad-of-section-106-notice.pdf
+    ├── tenant-reply-to-notice.pdf
+    ├── landlord-title-document.pdf
+    ├── landlord-no-other-accommodation-affidavit.pdf
+    ├── redevelopment-notice-from-society.pdf
+    ├── property-tax-clearance.pdf
     └── laws/
         ├── transfer-of-property-act-1882.pdf
         ├── maharashtra-rent-control-act-1999.pdf
@@ -225,7 +235,7 @@ Open Claude Desktop or Claude Code, navigate to the case folder, and type:
 
 > *draft eviction petition bona-fide need*
 
-The pipeline runs through Reader → Format → Drafter → Verifier → Refiner → Overseer and outputs `final-draft.docx` ready for court-fee stamping, signature, and filing.
+The pipeline runs through the required drafting stages (`Reader → Format → Drafter`) and outputs `draft-v1.docx` as the default exit point; you can optionally run the QC stages (`Verifier → Refiner → Overseer`) to produce `draft-v2.docx` and `final-draft.docx` ready for court-fee stamping, signature, and filing.
 
 ---
 
@@ -250,7 +260,7 @@ The `state-config/exemplars/` folder contains one Markdown file per supported St
 - The pagdi-system recognition (Maharashtra) / customary tenancy
 - The Model Tenancy Act 2021 adoption status
 
-Initial coverage in v0.1.0-alpha: Maharashtra · Delhi · Tamil Nadu · Karnataka · West Bengal · Uttar Pradesh · Gujarat · Andhra Pradesh / Telangana. Kerala · Rajasthan · MP · Bihar · Odisha · Punjab · Haryana · Goa · the North-Eastern States in v0.1.x.
+Initial coverage in v0.2.3-alpha: Maharashtra · Delhi · Tamil Nadu · Karnataka · West Bengal · Uttar Pradesh · Gujarat · Andhra Pradesh / Telangana. Kerala · Rajasthan · MP · Bihar · Odisha · Punjab · Haryana · Goa · the North-Eastern States in future releases.
 
 ---
 
@@ -269,19 +279,19 @@ See `skills/_drafting_common/SKILL.md` for the full discipline framework. Headli
 - **Pagdi-system Section 56 MRC Act 1999** (Maharashtra) — statutory recognition; transfer-with-landlord-consent procedure
 - **Section 11(4) MRC Act 1999 interim-deposit application** — accompanying application for interim direction to deposit rent during pendency of eviction petition
 - **Order VI Rule 15 CPC verification discipline** — deponent identified; para-by-para personal-knowledge vs information split; place + date + signature
-- **Limitation Act 1963 framework** — Article 51 mesne profits (3 years); Article 52 rent arrears (3 years); Article 61 mortgagee possession (12 years); State Act prescribed periods for eviction petitions / appeals / revisions
+- **Limitation Act 1963 framework** — Article 51 mesne profits (3 years); Article 52 rent arrears (3 years); State Act prescribed periods for eviction petitions / appeals / revisions
 - **Bharatiya Sakshya Adhiniyam 2023 transition** — Section 132 BSA replaces Section 126 IEA (advocate-client privilege); Section 63 BSA replaces Section 65B IEA (electronic record certificate); pleadings post 01 July 2024 cite BSA section numbers
 
 ---
 
 ## Privacy firewall — extra discipline for rent-control content
 
-Rent-control pleadings contain highly sensitive material — full names of landlord and tenant family members, premises addresses, monthly-rent figures, rent-deposit account numbers, Section 106 TPA notice references, Rent Controller / Court of Small Causes case-numbers, previous-order references. The plugin's privacy discipline:
+Rent-control pleadings contain highly sensitive material — full names of landlord and tenant family members, premises addresses, monthly-rent figures, rent-deposit account numbers, Section 106 TPA notice references, Rent Controller / Court of Small Causes case-numbers, previous-order references. How this plugin actually handles that data:
 
-1. **Reader** substitutes every real party name, real premises description, real monthly-rent figure, real statutory-notice reference, real previous-petition number, real Rent Controller / Court of Small Causes order reference, and real bank account / rent-deposit receipt with structural placeholders before downstream processing.
-2. The placeholder → real-value mapping is stored in the header of `case-facts.md` on the user's local machine **only**.
-3. **Format / Drafter / Verifier / Overseer** operate **only** on placeholder-substituted content. The underlying AI runtime never holds raw party names, premises descriptions, or rent figures.
-4. **Refiner** re-substitutes real values into the final `.docx`, strictly on the user's machine.
+1. **Case documents you load are sent to the AI model you use** (Anthropic Claude or Google Gemini), and the model sees real names, numbers, and figures present in those files.
+2. **Reader** labels extracted fields with structural `[Placeholder]` tags in `case-facts.md` and records the mapping in the header of `case-facts.md`. Those `[Placeholder]` labels are a **drafting aid, not a privacy control** — `case-facts.md` (including its header) is read by downstream agents (Format, Drafter, Verifier, Refiner, Overseer).
+3. If client confidentiality requires it, **remove or mask client identifiers before loading documents** into the case folder. The separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository can be used by hand for that as an optional manual step.
+4. **Refiner** substitutes the mapped values from `case-facts.md` into `draft-v2.md` and `draft-v2.docx`.
 5. `.gitignore` excludes `case-facts.md` and `case-config.md` so they cannot be committed accidentally.
 
 ---
@@ -331,7 +341,7 @@ Foreign legal-AI tools cannot fill this gap. The procedural conventions are juri
 
 > 🙏 **Honest note on timelines:** Solo-author OSS · ships as time permits · v0.2.0 / v0.3.0 / v0.4.0+ version-numbered targets are indicative scope, not committed dates. Open an issue if a specific feature on a specific timeline matters to your work.
 
-- [x] **v0.1.0-alpha (current)** — universal rent-control pleading skeleton + 11 case-type skills + 6-agent pipeline + privacy firewall + Verifier disciplines + 8 State exemplars (Maharashtra · Delhi · Tamil Nadu · Karnataka · West Bengal · Uttar Pradesh · Gujarat · Andhra Pradesh / Telangana)
+- [x] **v0.2.3-alpha (current)** — universal rent-control pleading skeleton + 11 case-type skills + 6-agent pipeline (default exit at Stage 3 Drafter; optional Stages 4–6 QC) + paired `.md`/`.docx` outputs + `reference.docx` styling + 8 State exemplars (Maharashtra · Delhi · Tamil Nadu · Karnataka · West Bengal · Uttar Pradesh · Gujarat · Andhra Pradesh / Telangana)
 - [ ] **v0.1.x** — bug fixes, register polish, formatting refinements; remaining State exemplars (Kerala · Rajasthan · MP · Bihar · Odisha · Punjab · Haryana · Goa · the North-Eastern States)
 - [ ] **v0.2.0** — deeper case-type encoding: rent-escalation arbitration framework · tenancy fixation by negotiation · Maharashtra Pagdi-specific transfer-permission applications under Section 56 MRC Act 1999 · commercial-tenancy specialised pleadings · State-specific revision procedures requiring State-Act-specific authoring depth (Karnataka Section 28; UP Section 22)
 - [ ] **v1.0.0** — stable release after community-validated formatting and field-testing

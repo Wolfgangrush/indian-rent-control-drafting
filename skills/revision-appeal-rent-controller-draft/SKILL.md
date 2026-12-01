@@ -1,6 +1,6 @@
 ---
 name: revision-appeal-rent-controller-draft
-description: Draft a Memorandum of Appeal / Revision Petition against an order of the Rent Controller / Court of Small Causes / Prescribed Authority under Section 34 (appeal) and Section 35 (revision) of the Maharashtra Rent Control Act 1999, Section 38 (appeal) and Section 39 (revision) of the Delhi Rent Control Act 1958, Section 28 of the Karnataka Rent Act 2001, Sections 29 and 30 of the West Bengal Premises Tenancy Act 1997, Section 22 of the UP Urban Buildings Act 1972 (revision before District Judge), Section 10 of the AP / Telangana Buildings Control Act 1960, Section 115 of the Code of Civil Procedure 1908, and Articles 226 / 227 of the Constitution of India. Encodes the appeal-versus-revision distinction (appeal opens questions of fact + law; revision opens jurisdictional error / error apparent on face of record / perversity only), the appellate-forum hierarchy (Appellate Bench of Court of Small Causes in Mumbai; District Judge in Delhi / Karnataka; Appellate Authority constituted under State Act; Rent Tribunal in Tamil Nadu), the revisional-forum hierarchy (High Court under Section 35 MRC Act / Article 227 / Section 115 CPC depending on State Act framework), the typical limitation (30 days appeal; 90 days revision under CPC; reasonable time under Article 227), and the Memorandum format. Auto-fires on "draft revision rent controller", "draft appeal rent controller", "draft revision MRC", "draft appeal rent control", "draft second appeal rent", and similar trigger phrases.
+description: Draft a Memorandum of Appeal / Revision Petition against an order of the Rent Controller / Court of Small Causes / Prescribed Authority under Section 34 (appeal) and Section 35 (revision) of the Maharashtra Rent Control Act 1999, Section 38 (appeal) and proviso to Section 25B(8) (Chapter IIIA direct High Court revision) of the Delhi Rent Control Act 1958, Section 28 of the Karnataka Rent Act 2001, the West Bengal Premises Tenancy Act 1997 (Civil Judge appeals under CPC / Section 43 WBPT Act for Controller orders), Section 22 of the UP Urban Buildings Act 1972 (appeal before District Judge), Section 25 Provincial Small Cause Courts Act (JSCC revision), Section 10 of the AP / Telangana Buildings Control Act 1960, Section 115 of the Code of Civil Procedure 1908, and Articles 226 / 227 of the Constitution of India. Encodes the appeal-versus-revision distinction (appeal opens questions of fact + law; revision opens jurisdictional error / error apparent on face of record / perversity only), the appellate-forum hierarchy (Appellate Bench of Court of Small Causes in Mumbai; Rent Control Tribunal in Delhi; District Judge in Karnataka / West Bengal / UP; Appellate Authority constituted under State Act; Rent Tribunal in Tamil Nadu), the revisional-forum hierarchy (High Court under Section 35 MRC Act / Section 25B(8) DRC Act / Article 227 / Section 115 CPC depending on State Act framework), the typical limitation (30 days appeal; 90 days revision under CPC; reasonable time under Article 227), and the Memorandum format. Auto-fires on "draft revision rent controller", "draft appeal rent controller", "draft revision MRC", "draft appeal rent control", "draft second appeal rent", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -16,10 +16,10 @@ case_type_line: MEMORANDUM OF APPEAL / REVISION PETITION
 case_short_code: REV_APPEAL_RC
 role_party_1: Appellant / Petitioner (the party aggrieved by the Rent Controller order — may be Landlord or Tenant)
 role_party_2: Respondent (the counter-party — the party in whose favour the Rent Controller order stands)
-typical_forum: "APPEAL — Maharashtra (Mumbai): Appellate Bench of the Court of Small Causes · Maharashtra (rest of State): District Judge · Delhi: Rent Control Tribunal (Section 38 DRC Act) · Karnataka: Court of Small Causes (Bengaluru) / District Judge (rest) · West Bengal: District Judge · UP: District Judge (Section 22 release / Section 22 from Civil Judge) · Tamil Nadu: Rent Tribunal (TN Act 2017) · AP/Telangana: Appellate Authority. REVISION — High Court under Section 35 MRC Act / Section 39 DRC Act / Section 115 CPC / Article 227 Constitution (per State Act framework). UP under Section 22(2): revision before District Judge against orders of Prescribed Authority."
+typical_forum: "APPEAL — Maharashtra (Mumbai): Appellate Bench of the Court of Small Causes · Maharashtra (rest of State): District Judge · Delhi: Rent Control Tribunal (Section 38 DRC Act — except Chapter IIIA Section 25B orders, which are not appealable) · Karnataka: Court of Small Causes (Bengaluru) / District Judge (rest) · West Bengal: District Judge (for Civil Judge eviction decrees) / West Bengal Land Reforms and Tenancy Tribunal (Section 43 WBPT Act for Controller orders) · UP: District Judge (Section 22 appeal from Prescribed Authority release order) · Tamil Nadu: Rent Tribunal (TN Act 2017) · AP/Telangana: Appellate Authority. REVISION — High Court under Section 35 MRC Act / proviso to Section 25B(8) DRC Act (Chapter IIIA) / Section 115 CPC / Article 227 Constitution (note: Section 39 DRC Act was omitted by the 1988 Amendment Act). UP JSCC orders under Section 20: revision before District Judge under Section 25 Provincial Small Cause Courts Act."
 typical_court_fee: "Fixed court fee on Memorandum of Appeal / Revision per State Court Fees Act + ad valorem on money component (if any)."
 operative_paragraphs:
-  - "Cause title — *'IN THE HON BLE [Appellate / Revisional Court] AT [____] — APPEAL / REVISION PETITION (RAE-A / RAE-R) NO. [____] OF [____] — Appellant / Petitioner: [Party] — Respondent: [Party] — MEMORANDUM OF APPEAL / REVISION'*"
+  - "Cause title — *'IN THE HON'BLE [Appellate / Revisional Court] AT [____] — APPEAL / REVISION PETITION (RAE-A / RAE-R) NO. [____] OF [____] — Appellant / Petitioner: [Party] — Respondent: [Party] — MEMORANDUM OF APPEAL / REVISION'*"
   - "Impugned order recital — *'The present Appeal / Revision is preferred against the Judgment and Order dated [____] passed by the Hon'ble Court of [Rent Controller / Court of Small Causes / Prescribed Authority] at [____] in [Case Number], whereby the said Hon'ble Court was pleased to [allow / dismiss / partly allow] the [Eviction Petition / Standard Rent Application / Rent Deposit Application / etc.] and to direct [_____]. A certified copy of the said impugned Judgment and Order is annexed hereto and marked as Annexure A.'*"
   - "Brief facts — *'The brief facts giving rise to the present Appeal / Revision are as follows: (i) [tenancy / property particulars]; (ii) [proceedings before Rent Controller]; (iii) [grounds of contest]; (iv) [evidence led]; (v) [findings of the impugned order]; (vi) [date of receipt of certified copy by Appellant / Petitioner].'*"
   - "Grounds of Appeal (for Appeal) — *'GROUNDS — 1. For that the impugned Judgment is contrary to law and to the weight of evidence on record. 2. For that the learned Trial Court erred in [_____]. 3. For that the learned Trial Court failed to appreciate that [_____]. 4. For that the learned Trial Court mis-construed [the statutory notice / the evidence / the binding precedent in _____]. 5. For that the finding on [issue] is perverse and unsustainable. 6. For that the learned Trial Court overlooked [the documentary evidence at Annexure ____ / the deposition of PW____ / the binding precedent of _____]. 7. For that the application of [Section X of the Act] to the facts of the case is erroneous. 8. For such other grounds as may be permitted to be urged at the time of hearing of this Appeal.'*"
@@ -31,10 +31,10 @@ statutory_anchors:
   - "APPEAL — Section 34 Maharashtra Rent Control Act 1999"
   - "APPEAL — Section 38 Delhi Rent Control Act 1958 (Rent Control Tribunal)"
   - "APPEAL — Section 28 Karnataka Rent Act 2001"
-  - "APPEAL — Section 29 West Bengal Premises Tenancy Act 1997"
+  - "APPEAL — Civil Judge eviction decree under WBPT Act 1997 (CPC / Civil Courts Act) / Section 43 WBPT Act 1997 (Controller orders before Land Reforms and Tenancy Tribunal)"
   - "APPEAL — Section 10 AP/Telangana Buildings Control Act 1960"
   - "REVISION — Section 35 Maharashtra Rent Control Act 1999"
-  - "REVISION — Section 39 Delhi Rent Control Act 1958"
+  - "REVISION — Proviso to Section 25B(8) Delhi Rent Control Act 1958 (direct High Court revision for Chapter IIIA orders; Section 39 omitted by 1988 Amendment)"
   - "REVISION — Section 22 UP Urban Buildings Act 1972 (before District Judge)"
   - "REVISION — Section 115 Code of Civil Procedure 1908"
   - "REVISION — Articles 226 and 227 of the Constitution of India"
@@ -49,9 +49,9 @@ appeal_vs_revision_distinction: "APPEAL opens questions of FACT + LAW; appellate
 
 - **Section 34 MRC Act 1999** — Appeal from every decree or order of the Court of Small Causes / Civil Judge as Rent Controller lies to the Appellate Bench of Court of Small Causes (Mumbai) or District Court (rest of Maharashtra). Limitation 30 days.
 - **Section 35 MRC Act 1999** — Revision by the High Court against orders not appealable under Section 34. Grounds — jurisdictional error / illegality / material irregularity.
-- **Section 38 DRC Act 1958** — Appeal to Rent Control Tribunal from every order of the Rent Controller (except minor procedural orders). Limitation 30 days.
-- **Section 39 DRC Act 1958** — Second appeal to High Court ONLY on substantial question of law from the order of Rent Control Tribunal.
-- **Section 22 UP Urban Buildings Act 1972** — Appeal to District Judge from Prescribed Authority s release order; revision to District Judge against orders of Civil Judge under Section 20.
+- **Section 38 DRC Act 1958** — Appeal to Rent Control Tribunal from ordinary orders of the Rent Controller (except Chapter IIIA Section 25B orders). Limitation 30 days.
+- **Section 25B(8) DRC Act 1958 (proviso)** — No appeal lies to the Rent Control Tribunal against an order for recovery of possession under Chapter IIIA (e.g. bona-fide need under Section 14(1)(e)); direct revision lies to the High Court of Delhi. *(Note: Section 39 second appeal was omitted by the Delhi Rent Control (Amendment) Act, 1988; Rent Control Tribunal orders under Section 38 are challenged before the High Court under Article 227 of the Constitution.)*
+- **Section 22 UP Urban Buildings Act 1972** — Appeal to District Judge from Prescribed Authority's release order; revision against JSCC decrees under Section 20 lies to District Judge under Section 25 of the Provincial Small Cause Courts Act.
 - **Section 115 CPC** — High Court revision where Trial Court has (a) exercised jurisdiction not vested by law, OR (b) failed to exercise jurisdiction so vested, OR (c) acted illegally / with material irregularity in exercise of jurisdiction.
 - **Article 227 Constitution** — Power of superintendence of High Court over all subordinate Courts and Tribunals. Wide power but exercised sparingly — not a regular avenue of appeal.
 
@@ -64,7 +64,7 @@ appeal_vs_revision_distinction: "APPEAL opens questions of FACT + LAW; appellate
 | Grounds | Wide — any error of law / fact / evidence appreciation | Narrow — jurisdictional / patent error / perversity |
 | Forum | Appellate Authority constituted by State Act | High Court (typically); District Judge in UP for Prescribed Authority orders |
 | Limitation | 30 days (typically) | 90 days under Section 115 CPC; reasonable time under Article 227 |
-| Statutory right | Yes — provided by State Act | Discretionary — subject to revisional court s satisfaction |
+| Statutory right | Yes — provided by State Act | Discretionary — subject to revisional court's satisfaction |
 
 The Drafter MUST select the correct vehicle based on:
 
@@ -81,13 +81,14 @@ The Drafter MUST select the correct vehicle based on:
 - High Court revisional order → SLP to Supreme Court under Article 136 Constitution
 
 ### Delhi
-- Rent Controller order → Section 38 DRC Act appeal to Rent Control Tribunal
-- Rent Control Tribunal order → Section 39 DRC Act second appeal to High Court on substantial question of law
+- Chapter IIIA bona-fide need order (Section 14(1)(e) / 25B) → **NO appeal** to Rent Control Tribunal; direct revision to High Court of Delhi under **proviso to Section 25B(8) DRC Act 1958**
+- Ordinary Rent Controller order → Section 38 DRC Act appeal to Rent Control Tribunal
+- Rent Control Tribunal order → Article 227 Constitution petition to High Court of Delhi (Section 39 second appeal was omitted by the 1988 Amendment Act)
 - High Court order → SLP to Supreme Court
 
 ### UP
-- Prescribed Authority release order → Section 22(1) UP Act appeal to District Judge
-- Civil Judge order under Section 20 → Section 22(2) UP Act revision to District Judge
+- Prescribed Authority release order → Section 22 UP Act appeal to District Judge
+- Judge Small Causes Court (JSCC) decree under Section 20 → Section 25 Provincial Small Cause Courts Act revision to District Judge
 - District Judge order → Article 226 / 227 writ petition to High Court (Allahabad / Lucknow)
 
 ### Karnataka
@@ -95,8 +96,8 @@ The Drafter MUST select the correct vehicle based on:
 - District Judge appellate order → Section 115 CPC revision / Article 227 to High Court (Karnataka)
 
 ### West Bengal
-- Rent Controller (Civil Judge) order → Section 29 WBPT Act appeal to District Judge
-- District Judge appellate order → Section 30 WBPT Act revision to High Court (Calcutta)
+- Civil Judge eviction decree under Section 6 WBPT Act (post-2005 amendment) → regular first appeal to District Judge (CPC / Civil Courts Act); further challenge to High Court (Calcutta)
+- Controller order (fair rent / rent deposit) → appeal to West Bengal Land Reforms and Tenancy Tribunal under Section 43 WBPT Act 1997; Article 226 / 227 to High Court (Calcutta)
 
 ### Tamil Nadu
 - Rent Court order → Rent Tribunal appeal (TN Act 2017)

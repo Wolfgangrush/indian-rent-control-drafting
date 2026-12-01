@@ -2,7 +2,7 @@
 
 ## Applicable State Rent Control Act
 - **Act:** Maharashtra Rent Control Act 1999 (Act No. XVIII of 2000)
-- **Scope:** Applicable to premises let for residence, education, business, trade, storage, etc., in areas to which the Act extends (notified Greater Mumbai, Pune, [bench city] and other urban areas)
+- **Scope:** Applicable to premises let for residence, education, business, trade, storage, etc., in areas to which the Act extends (Greater Mumbai, Pune and the other urban areas notified under the Act)
 - **Replaces:** Bombay Rents, Hotel and Lodging House Rates Control Act 1947 (in Maharashtra)
 
 ## Forum nomenclature
@@ -16,16 +16,16 @@
 
 | Section | Ground | Summary |
 |---|---|---|
-| 16(1)(a) | Non-payment of standard rent and permitted increases | Read with Section 15 (rent default + neglect to pay within 90 days of demand notice) |
-| 16(1)(b) | Unlawful sub-letting / assignment / transfer | Without written consent of landlord |
+| 15 | Non-payment of standard rent and permitted increases | Rent default + neglect to pay or tender within 90 days of written demand notice |
+| 16(1)(a) | Act contrary to Section 108(o) TPA 1882 | Tenant has committed an act contrary to Section 108(o) of the Transfer of Property Act 1882 |
+| 16(1)(b) | Erection of permanent structure | Without landlord's consent given in writing |
 | 16(1)(c) | Nuisance or annoyance | By tenant or person residing with tenant |
 | 16(1)(d) | Damage to premises | Act of waste / damage by tenant |
-| 16(1)(e) | Change of user | Use for purpose other than that for which let |
+| 16(1)(e) | Unlawful sub-letting / licence / assignment / transfer | Whole or part of premises without landlord's written consent |
 | 16(1)(f) | Acquisition of alternate accommodation | Tenant has acquired vacant possession of suitable residence |
 | 16(1)(g) | Bona-fide and reasonable requirement | Landlord requires the premises bona fide for own occupation / family / business |
 | 16(1)(h) | Premises required for repairs / rebuilding | Substantial repairs not otherwise feasible |
 | 16(1)(i) | Premises required for demolition + reconstruction | Subject to right of re-entry under Section 17 |
-| 16(1)(j) | Erection of permanent structure | Without landlord's written consent |
 | 16(1)(k) | Use contrary to terms | Breach of tenancy condition |
 | 16(1)(l) | Premises required by trust / corporate landlord | For its bona-fide purpose |
 | 16(1)(m)-(p) | Other statutory grounds | Including non-occupation for 6 months, etc. |

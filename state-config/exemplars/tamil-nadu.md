@@ -6,26 +6,26 @@
 - **Scope (2017 Act):** Compulsory written tenancy agreement + registration with Rent Authority within 90 days; covers residential and non-residential premises in the State (with notified exemptions)
 
 ## Forum nomenclature
-- **First instance (2017 Act, registration / standard rent / deposit / ordinary disputes):** `BEFORE THE RENT AUTHORITY, [PLACE]`
-- **First instance (2017 Act, eviction cases above prescribed pecuniary value / appeals from Rent Authority):** `BEFORE THE RENT TRIBUNAL, [PLACE]`
+- **First instance (2017 Act — tenancy registration, standard/revised rent, rent deposit, repair disputes):** `BEFORE THE RENT AUTHORITY, [PLACE]`
+- **First instance (2017 Act — eviction / recovery of possession under Section 21, arrears recovery):** `BEFORE THE RENT COURT, [PLACE]`
 - **First instance (1960 Act, for pre-2019 tenancies):** `BEFORE THE RENT CONTROLLER, [PLACE]` (Principal District Munsif or designated Court)
 - **Appellate (1960 Act):** Appellate Authority (Sub-Court / District Court)
-- **Appellate (2017 Act):** Rent Tribunal (from Rent Authority orders)
+- **Appellate (2017 Act):** `BEFORE THE RENT TRIBUNAL, [PLACE]` (appeals from Rent Court orders)
 - **Revisional:** High Court of Madras — Article 227 of the Constitution; Section 25 of 1960 Act provides revisional jurisdiction for tenancies governed by 1960 Act
 
 ## Eviction grounds (section-by-section)
 
-### Under 2017 Act (new tenancies)
+### Under 2017 Act (new tenancies — Section 21(2))
 
 | Section | Ground | Summary |
 |---|---|---|
-| 21(1)(a) | Non-payment of rent | After due demand |
-| 21(1)(b) | Sub-letting / parting with possession | Without landlord's written consent |
-| 21(1)(c) | Misuser | Use for purpose other than that specified in tenancy agreement |
-| 21(1)(d) | Substantial damage | To the premises |
-| 21(1)(e) | Bona-fide requirement | Landlord requires premises bona fide for own occupation |
-| 21(1)(f) | Structural alteration | Without consent of landlord |
-| 21(1)(g) | Unauthorized renovation | Material change without landlord's consent |
+| 21(2)(a) | Failure to agree on rent / execute agreement | Failure to agree on rent payable under Section 8 / failure to execute tenancy agreement |
+| 21(2)(b) | Non-payment of rent | Failure to pay arrears of rent and other charges for two months after notice |
+| 21(2)(c) | Sub-letting / parting with possession | Without landlord's written consent |
+| 21(2)(d) | Misuser / damage | Use for purpose other than agreed / structural or material misuse |
+| 21(2)(e)-(f) | Repairs / demolition / rebuilding | Premises required for carrying out repairs or rebuilding not possible without vacating |
+| 21(2)(g) | Bona-fide requirement | Premises required by landlord for own occupation |
+*(Verify exact Section 21(2) sub-clause letters against Tamil Nadu Act No. 42 of 2017 as amended before filing.)*
 
 ### Under 1960 Act (continuing tenancies)
 
@@ -64,7 +64,7 @@
 - Tamil Nadu has not formally "adopted" MTA 2021 because the 2017 Act already substantially covers the same ground
 
 ## State-specific notes
-- **DUAL FORUM STRUCTURE** — Old tenancies (commenced before 22 February 2019) remain under 1960 Act → Rent Controller forum. New tenancies (commenced on or after 22 February 2019) fall under 2017 Act → Rent Authority forum. Always verify date of tenancy commencement before choosing forum.
+- **DUAL FORUM STRUCTURE** — Old tenancies (commenced before 22 February 2019) remain under 1960 Act → Rent Controller forum. New tenancies (commenced on or after 22 February 2019) fall under 2017 Act → Rent Authority (registration / rent fixation / deposit) and Rent Court (Section 21(2) eviction applications), with appeals to the Rent Tribunal. Always verify date of tenancy commencement before choosing forum.
 - **Compulsory written agreement** under Section 4 of 2017 Act — oral tenancies entered after 22 February 2019 are unprotected
 - **90-day registration window** under 2017 Act — failure to register attracts presumptions adverse to defaulting party
 - **Time-bound disposal** under 2017 Act (60 days at Rent Authority / 120 days at Tribunal) is statutorily mandated — distinct from open-ended 1960 Act proceedings

@@ -1,6 +1,6 @@
 ---
 name: eviction-nuisance-damage-draft
-description: Draft an Eviction Petition on the ground of NUISANCE / ANNOYANCE / DAMAGE / IMPAIRMENT to the premises under Section 16(1)(c) (nuisance / annoyance) and Section 16(1)(d) (damage / impairment of the value or utility of the premises) of the Maharashtra Rent Control Act 1999, Section 14(1)(j) (damage) and Section 14(1)(k) (illegal / immoral use) of the Delhi Rent Control Act 1958, Section 27(2)(d) and Section 27(2)(e) of the Karnataka Rent Act 2001, Section 6(1)(b) and Section 6(1)(o) of the West Bengal Premises Tenancy Act 1997, and Section 10(2)(iii) of the AP / Telangana Buildings Control Act 1960. Encodes the specific-incident discipline (dates, particulars, witnesses), the documentary-proof stack (police complaints, neighbour affidavits, photographic evidence, pre-tenancy condition record, cost-of-repair estimate), and the distinction between nuisance (acts disturbing neighbours / landlord / occupants) and damage (acts impairing the structural / aesthetic / utility value of the premises). Auto-fires on "draft eviction nuisance", "draft eviction damage", "draft eviction nuisance damage", "draft eviction annoyance", and similar trigger phrases.
+description: Draft an Eviction Petition on the ground of NUISANCE / ANNOYANCE / DAMAGE / IMPAIRMENT to the premises under Section 16(1)(c) (nuisance / annoyance) and Section 16(1)(d) (damage / impairment of the value or utility of the premises) of the Maharashtra Rent Control Act 1999, Section 14(1)(j) (substantial damage) and Section 14(1)(k) (misuse contrary to Government / DDA / MCD lease conditions) of the Delhi Rent Control Act 1958, Section 27(2)(d) and Section 27(2)(e) of the Karnataka Rent Act 2001, Section 6(1) of the West Bengal Premises Tenancy Act 1997, and Section 10(2)(iii) of the AP / Telangana Buildings Control Act 1960. Encodes the specific-incident discipline (dates, particulars, witnesses), the documentary-proof stack (police complaints, neighbour affidavits, photographic evidence, pre-tenancy condition record, cost-of-repair estimate), and the distinction between nuisance (acts disturbing neighbours / landlord / occupants) and damage (acts impairing the structural / aesthetic / utility value of the premises). Auto-fires on "draft eviction nuisance", "draft eviction damage", "draft eviction nuisance damage", "draft eviction annoyance", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -16,7 +16,7 @@ case_type_line: PETITION FOR EVICTION (NUISANCE / DAMAGE)
 case_short_code: EVICTION_NUISANCE_DAMAGE
 role_party_1: Landlord / Petitioner
 role_party_2: Tenant / Respondent
-typical_forum: "Maharashtra — Court of Small Causes / Civil Judge as Rent Controller · Delhi — Additional Rent Controller · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Civil Judge (Junior Division) · UP — Civil Judge under Section 20 · AP/Telangana — Rent Controller"
+typical_forum: "Maharashtra — Court of Small Causes / Civil Judge as Rent Controller · Delhi — Additional Rent Controller · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Civil Judge (Junior Division) · UP — Judge Small Causes Court (JSCC) under Section 20 · AP/Telangana — Rent Controller"
 typical_court_fee: "Fixed court fee on eviction relief per State Court Fees Act + ad valorem on damages quantified."
 operative_paragraphs:
   - "Facts paragraph — *'It is most respectfully submitted that the Petitioner is the lawful owner / landlord of the premises bearing No. [_____] situate at [_____] (hereinafter \"the suit premises\"), and the Respondent has been in occupation of the suit premises as a monthly tenant under the Petitioner at a monthly rent of Rs. [_____].'*"
@@ -27,16 +27,15 @@ operative_paragraphs:
 statutory_anchors:
   - "Section 16(1)(c) Maharashtra Rent Control Act 1999 (nuisance / annoyance)"
   - "Section 16(1)(d) Maharashtra Rent Control Act 1999 (damage / impairment)"
-  - "Section 14(1)(j) Delhi Rent Control Act 1958 (damage)"
-  - "Section 14(1)(k) Delhi Rent Control Act 1958 (illegal / immoral use)"
+  - "Section 14(1)(j) Delhi Rent Control Act 1958 (substantial damage; note DRC Act s.14(1) has no nuisance ground)"
+  - "Section 14(1)(k) Delhi Rent Control Act 1958 (misuse contrary to Government / DDA / MCD lease conditions)"
   - "Section 27(2)(d) Karnataka Rent Act 2001 (nuisance)"
   - "Section 27(2)(e) Karnataka Rent Act 2001 (damage)"
-  - "Section 6(1)(b) West Bengal Premises Tenancy Act 1997"
-  - "Section 6(1)(o) West Bengal Premises Tenancy Act 1997"
+  - "Section 6(1) West Bengal Premises Tenancy Act 1997 (verify exact sub-clause in amended bare Act)"
   - "Section 10(2)(iii) AP/Telangana Buildings Control Act 1960"
 notice_requirement: "Statutory notice under the State Rent Act terminating tenancy on the nuisance / damage ground, with specific particulars of incidents. Where the State Act exhaustively governs, separate Section 106 TPA notice is dispensed with under Dhanapal Chettiar (1979) 4 SCC 214 — safer practice is dual-notice."
 v_dhanapal_chettiar_check: "Nuisance / damage is exclusively a State Rent Act ground."
-bharatiya_sakshya_check: "Police complaint receipts (under Section 173 BNSS), neighbour affidavits (Section 24 BSA), photographs / video recordings (Section 63 BSA — electronic record certificate), pre-tenancy condition record, cost-of-repair report by qualified expert (Section 47 BSA — opinion of expert) — all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits."
+bharatiya_sakshya_check: "Police complaint receipts (under Section 173 BNSS), neighbour affidavits, photographs / video recordings (Section 63 BSA — electronic record certificate), pre-tenancy condition record, cost-of-repair report by qualified expert (Section 39 BSA — opinion of expert) — all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits."
 ```
 
 ## Statutory framework summary
@@ -72,7 +71,7 @@ The Drafter selects the precise sub-ground; combining grounds in one petition is
 
 For nuisance / annoyance:
 
-- **Police complaints** — FIRs / NCRs / Daily Diary entries / Section 154 BNSS register copies
+- **Police complaints** — FIRs / NCRs / Daily Diary entries / Section 173 BNSS register copies
 - **Neighbour affidavits** — sworn statements of immediate neighbours / co-occupants identifying the nuisance with specifics
 - **Society / RWA complaints** — for flats in Co-operative Housing Society / Apartment Owners Association
 - **Audio / video recordings** — Section 63 BSA electronic-record certificate compulsory; chain-of-custody pleaded

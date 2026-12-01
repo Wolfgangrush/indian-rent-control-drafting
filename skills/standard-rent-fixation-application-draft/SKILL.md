@@ -16,7 +16,7 @@ case_type_line: APPLICATION FOR FIXATION OF STANDARD RENT (or FAIR RENT in Karna
 case_short_code: STD_RENT_FIXATION
 role_party_1: Applicant (typically Tenant; occasionally Landlord)
 role_party_2: Respondent (the counter-party — Landlord if Applicant is Tenant; Tenant if Applicant is Landlord)
-typical_forum: "Maharashtra — Court of Small Causes (Mumbai) / Civil Judge designated as Rent Controller (rest of State) under Section 7 MRC Act · Delhi — Rent Controller under Section 9 DRC Act · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Civil Judge (Junior Division) under Section 17 WBPT Act · Tamil Nadu — Rent Court / Rent Authority under TN Act 2017"
+typical_forum: "Maharashtra — Court of Small Causes (Mumbai) / Civil Judge designated as Rent Controller (rest of State) under Section 7 MRC Act · Delhi — Rent Controller under Section 9 DRC Act · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Controller of Rent under Sections 17–22 WBPT Act · Tamil Nadu — Rent Authority under TN Act 2017 (or Rent Controller under 1960 Act for pre-2019 tenancies)"
 typical_court_fee: "Fixed application fee per State Court Fees Act / Rent Act Rules."
 operative_paragraphs:
   - "Facts paragraph — *'It is most respectfully submitted that the Applicant is the lawful tenant / landlord of the premises bearing No. [_____] situate at [_____] (hereinafter \"the suit premises\"), and the present rent payable / claimed in respect of the suit premises is Rs. [_____] per month exclusive / inclusive of permitted increases.'*"
@@ -35,7 +35,7 @@ statutory_anchors:
 registration_position: "Not applicable — application before Rent Controller / Court of Small Causes; not a registrable instrument."
 notice_requirement: "Application filed in prescribed form with court fee; notice to Respondent served by the Court process. No pre-application statutory notice required (distinct from eviction petitions)."
 v_dhanapal_chettiar_check: "Not applicable — standard-rent fixation is exclusively under the State Rent Act."
-bharatiya_sakshya_check: "Tenancy agreement / rent receipts / cost-of-construction evidence (architect s certificate, contractor s bills, Ready Reckoner extracts), comparable-rents evidence (lease deeds / agreements of comparable premises), depreciation computation (PWD / municipal valuation), all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits."
+bharatiya_sakshya_check: "Tenancy agreement / rent receipts / cost-of-construction evidence (architect's certificate, contractor's bills, Ready Reckoner extracts), comparable-rents evidence (lease deeds / agreements of comparable premises), depreciation computation (PWD / municipal valuation), all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits."
 methodology_options: "THREE alternative methodologies: (a) cost-of-construction (Section 7(1) MRC Act); (b) comparable-market (where cost-of-construction data unavailable / unreliable); (c) statutory-increase from a previously-fixed base (Section 11 MRC Act 4% per annum)."
 ```
 
@@ -58,18 +58,18 @@ The cost-of-construction methodology yields:
 Components:
 
 - **Land cost** at date of letting / construction (use sale deed of land OR Ready Reckoner OR registered comparable transactions)
-- **Construction cost** at date of construction (use architect s certificate OR Public Works Department schedule of rates OR contractor s bills)
+- **Construction cost** at date of construction (use architect's certificate OR Public Works Department schedule of rates OR contractor's bills)
 - **Return percentage** — typically 6% to 8.25% per annum (statute / case-law specific)
 - **Depreciation** — typically 0.5% to 1% per annum for residential, higher for commercial
 - **Built-up area** — verified from sanctioned plan / completion certificate
 
 The Drafter annexes:
 
-- Architect s certificate of cost-of-construction
+- Architect's certificate of cost-of-construction
 - Sanctioned plan / completion certificate showing built-up area
 - Land cost evidence (sale deed / Ready Reckoner extract)
 - Depreciation computation table
-- Section 47 BSA expert opinion (where required)
+- Section 39 BSA expert opinion (where required)
 
 ## Comparable-market methodology
 
@@ -130,13 +130,13 @@ The Drafter pleads precise quantification of excess from a back-date with limita
 
 ## Common opposing-counsel challenges
 
-1. **Cost-of-construction data unreliable** — architect s certificate inflated / contractor s bills fabricated.
+1. **Cost-of-construction data unreliable** — architect's certificate inflated / contractor's bills fabricated.
 2. **Wrong year of construction** — depreciation computation wrong if construction year disputed.
 3. **Wrong built-up area** — landlord claims more area than sanctioned / completion certificate.
 4. **Comparable premises not truly comparable** — different size, location, amenities.
-5. **Section 11 cap exceeded** — landlord s claim of permitted increase exceeds 4% per annum statutory cap.
+5. **Section 11 cap exceeded** — landlord's claim of permitted increase exceeds 4% per annum statutory cap.
 6. **Amenities not provided / discontinued** — landlord cannot claim amenity-increase for services not actually provided.
-7. **Limitation bar on excess refund** — tenant s claim for refund of excess rent paid before prescribed period is time-barred.
-8. **Pendency-deposit default** — tenant s defence / application liable to be struck off.
+7. **Limitation bar on excess refund** — tenant's claim for refund of excess rent paid before prescribed period is time-barred.
+8. **Pendency-deposit default** — tenant's defence / application liable to be struck off.
 
-The Drafter pre-empts these by: (a) architect s certificate from credentialed professional; (b) sanctioned plan + completion certificate for built-up area; (c) Ready Reckoner extracts + comparable lease deeds; (d) precise statutory-increase computation table; (e) amenity-by-amenity factual confirmation; (f) limitation-aware quantification of excess refund. The Overseer surfaces residual gaps for the advocate's review.
+The Drafter pre-empts these by: (a) architect's certificate from credentialed professional; (b) sanctioned plan + completion certificate for built-up area; (c) Ready Reckoner extracts + comparable lease deeds; (d) precise statutory-increase computation table; (e) amenity-by-amenity factual confirmation; (f) limitation-aware quantification of excess refund. The Overseer surfaces residual gaps for the advocate's review.

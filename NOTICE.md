@@ -22,7 +22,7 @@ This plugin contains the following categories of content, and **only** the follo
 
 (e) **Generic placeholders** — every variable in every template is a placeholder (`[Landlord]`, `[Tenant]`, `[Sub-Tenant]`, `[Premises]`, `[Tenancy-Commencement-Date]`, `[Monthly-Rent]`, `[Last-Paid-Rent-Date]`, `[Notice-Date]`, `[Standard-Rent-Application-No.]`, `[Rent-Deposit-Receipt-No.]`, `[Rent-Controller-Court]`, `[Court-of-Small-Causes-Bench]`, `[Petition-Number]`, `[Prayer-Eviction-Ground]`). No placeholder is filled with any specific tenancy, party, premises description, rent figure, notice reference, or identifying information.
 
-(f) **Anti-hallucination and privacy-firewall workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a case folder supplied by the user. The plugin itself contains no case folder. The Reader substitutes every party name, every premises description, every rent figure, every notice reference, every previous petition reference, every previous order reference, and every Court of Small Causes / Rent Controller case-number with placeholders before downstream AI processing.
+(f) **Anti-hallucination and placeholder-drafting workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a case folder supplied by the user. The plugin itself contains no case folder. Case documents loaded into the case folder are sent to the AI model you use (Claude or Gemini), and the model sees real names, numbers, and figures; the `[Placeholder]` labels in `case-facts.md` are a drafting aid, not a privacy control. If confidentiality requires it, users should remove or mask client identifiers before loading documents (for example, by using the separate `pseudonymisation-gateway` repository by hand as an optional manual step).
 
 ---
 
@@ -42,7 +42,7 @@ This plugin does **not** contain any of the following, and has never contained a
 
 (f) **No client list, no chamber list, no associate list, no opposing-counsel list, no Rent-Controller-specific intelligence, no Court-of-Small-Causes-bench-specific intelligence.**
 
-(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync.** The plugin runs entirely on the user's machine. The author receives no information about who installs the plugin, who uses it, on what tenancies, with what rent figures, with what outcomes. The Claude Code runtime itself does not track plugin usage, and the plugin author neither operates nor integrates with any analytics, telemetry, or remote logging service.
+(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync.** While the publisher operates no server, telemetry, or analytics service, the plugin executes on cloud LLM APIs (Anthropic Claude or Google Gemini) unless run with a local model — so case documents you load are sent to the AI model you use, which sees real names, numbers, and figures. The author receives no information about who installs the plugin, who uses it, on what tenancies, with what rent figures, with what outcomes, and neither operates nor integrates with any analytics, telemetry, or remote logging service. If confidentiality requires it, remove or mask client identifiers before loading documents (optionally using the separate `pseudonymisation-gateway` repository by hand).
 
 ---
 

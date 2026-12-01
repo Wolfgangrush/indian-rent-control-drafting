@@ -17,7 +17,7 @@ case_short_code: EVICTION_SUBLET
 role_party_1: Landlord / Petitioner
 role_party_2: Tenant / Respondent No. 1
 role_party_3: Sub-Tenant / Alleged Occupant / Respondent No. 2 (joined as necessary party)
-typical_forum: "Maharashtra — Court of Small Causes / Civil Judge as Rent Controller · Delhi — Additional Rent Controller · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Civil Judge (Junior Division) · UP — Civil Judge under Section 20 · AP/Telangana — Rent Controller"
+typical_forum: "Maharashtra — Court of Small Causes / Civil Judge as Rent Controller · Delhi — Additional Rent Controller · Karnataka — Court of Small Causes / Civil Judge as Rent Controller · West Bengal — Civil Judge (Junior Division) · UP — Judge Small Causes Court (JSCC) under Section 20 · AP/Telangana — Rent Controller"
 typical_court_fee: "Fixed court fee on eviction relief per State Court Fees Act."
 operative_paragraphs:
   - "Facts paragraph — *'It is most respectfully submitted that the Petitioner is the lawful owner / landlord of the premises bearing No. [_____] situate at [_____] (hereinafter \"the suit premises\"), and the Respondent No. 1 has been in occupation of the suit premises as a monthly tenant under the Petitioner at a monthly rent of Rs. [_____].'*"
@@ -49,7 +49,7 @@ joinder_position: "The alleged sub-tenant / Respondent No. 2 MUST be joined as a
 
 ## SCC framework (binding)
 
-- **Resham Singh v. Raghbir Singh (1999) 7 SCC 263** — Once landlord establishes (a) exclusive possession of alleged sub-tenant and (b) absence of landlord s consent, the burden shifts to the tenant to prove that the alleged sub-tenant is NOT a sub-tenant. The inferential framework permits proof of consideration through circumstantial evidence.
+- **Resham Singh v. Raghbir Singh (1999) 7 SCC 263** — Once landlord establishes (a) exclusive possession of alleged sub-tenant and (b) absence of landlord's consent, the burden shifts to the tenant to prove that the alleged sub-tenant is NOT a sub-tenant. The inferential framework permits proof of consideration through circumstantial evidence.
 - **Helper Girdharbhai v. Saiyed Mohmad Mirasaheb Kadri (1987) 3 SCC 538** — Establishes the two-fold ingredient: parting with possession + for consideration. Where exclusive possession is shown, consideration is to be presumed unless rebutted.
 - **Bharat Sales v. LIC of India (1998) 3 SCC 1** — Sub-tenancy can be inferred from conduct; direct documentary proof is not always available, since sub-tenancy is by its nature a clandestine arrangement; circumstantial proof suffices.
 
@@ -58,7 +58,7 @@ joinder_position: "The alleged sub-tenant / Respondent No. 2 MUST be joined as a
 1. **Landlord-tenant relationship** — title, tenancy, rent, premises particulars (between landlord and Respondent No. 1).
 2. **Parting with possession** — exclusive possession of Respondent No. 2 over whole / specified part; vacation of premises by Respondent No. 1 (whole) OR sharing of arrangement (part).
 3. **Consideration** — monetary OR non-monetary benefit flowing from Respondent No. 2 to Respondent No. 1 (the inferential framework permits presumption).
-4. **Absence of landlord s written consent** — landlord s express denial of any oral / written consent.
+4. **Absence of landlord's written consent** — landlord's express denial of any oral / written consent.
 5. **Identification of Respondent No. 2** — name, address, mode of identification (utility bill, society register, nameplate).
 6. **Statutory notice** — State Rent Act notice on the sub-letting ground.
 
@@ -67,22 +67,22 @@ joinder_position: "The alleged sub-tenant / Respondent No. 2 MUST be joined as a
 | Direct Proof | Inferential Proof |
 |---|---|
 | Sub-tenancy agreement (rare) | Exclusive possession of Respondent No. 2 |
-| Rent receipts from sub-tenant to tenant | Utility bills in Respondent No. 2 s name |
+| Rent receipts from sub-tenant to tenant | Utility bills in Respondent No. 2's name |
 | Tenant's admission | Society / RWA records identifying Respondent No. 2 |
 | Bank transfers from sub-tenant to tenant | Neighbour affidavits |
-| Email / WhatsApp correspondence | Photographs of Respondent No. 2 s nameplate |
+| Email / WhatsApp correspondence | Photographs of Respondent No. 2's nameplate |
 
 Direct proof is uncommon; inferential proof is the norm. The Resham Singh / Helper Girdharbhai / Bharat Sales framework permits inferential proof to ground the petition.
 
 ## Documentary stack (mandatory)
 
-- **Utility bills** — electricity (BESCOM / MSEDCL / BSES / TPDDL / etc.) / water / gas / piped gas / broadband in Respondent No. 2 s name
+- **Utility bills** — electricity (BESCOM / MSEDCL / BSES / TPDDL / etc.) / water / gas / piped gas / broadband in Respondent No. 2's name
 - **Society / Apartment Owners Association records** — entries identifying Respondent No. 2 as occupant; intimation letters
-- **Neighbour affidavits** — sworn statements identifying Respondent No. 2 s exclusive occupation, approximate duration, and any oral admissions of sub-tenancy
+- **Neighbour affidavits** — sworn statements identifying Respondent No. 2's exclusive occupation, approximate duration, and any oral admissions of sub-tenancy
 - **Photographs / videos** — nameplate, occupancy indicia, vehicle parking allotment; Section 63 BSA electronic-record certificate
 - **Corporate records** (where Respondent No. 2 is a company / LLP / firm) — RoC records showing registered office / branch office address at the suit premises
 - **Postal / courier evidence** — couriers / Speed Post deliveries addressed to Respondent No. 2 at the suit premises
-- **Aadhaar / voter ID / KYC indicators** (where lawfully obtainable) — Respondent No. 2 s address registered as the suit premises
+- **Aadhaar / voter ID / KYC indicators** (where lawfully obtainable) — Respondent No. 2's address registered as the suit premises
 
 ## Joinder of sub-tenant (mandatory)
 
@@ -103,7 +103,7 @@ Sub-letting does NOT include:
 - Pure licence arrangements without exclusive possession
 - Business-partner / employee arrangements where the tenant retains effective control
 
-The petition must allege EXCLUSIVE possession + CONSIDERATION; the tenant s defence will typically traverse on this distinction.
+The petition must allege EXCLUSIVE possession + CONSIDERATION; the tenant's defence will typically traverse on this distinction.
 
 ## Common opposing-counsel challenges
 
@@ -111,7 +111,7 @@ The petition must allege EXCLUSIVE possession + CONSIDERATION; the tenant s defe
 2. **Respondent No. 2 is a paying guest / caretaker** — no exclusive possession; no consideration; mere licence.
 3. **Landlord's oral consent** — tenant pleads landlord knew and tacitly consented for an extended period (waiver / acquiescence).
 4. **Respondent No. 2 is a business partner / employee** — no sub-tenancy; common business use.
-5. **No consideration** — utility bills in Respondent No. 2 s name due to convenience of payment, not sub-tenancy.
+5. **No consideration** — utility bills in Respondent No. 2's name due to convenience of payment, not sub-tenancy.
 6. **Long-standing acquiescence** — landlord aware of arrangement for years; eviction now is mala fide / pretextual.
 7. **Vague pleadings** — no specific date of sub-letting; no specific identification of Respondent No. 2; no specific particulars of consideration.
 8. **Joint tenancy / partnership original arrangement** — tenancy was originally joint with Respondent No. 2; no fresh sub-letting.

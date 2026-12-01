@@ -16,7 +16,7 @@ case_type_line: APPLICATION FOR DEPOSIT OF RENT
 case_short_code: RENT_DEPOSIT
 role_party_1: Applicant / Tenant
 role_party_2: Respondent / Landlord (or multiple Respondents where rival claimants)
-typical_forum: "Maharashtra — Court of Small Causes (Mumbai) / Civil Judge as Rent Controller (rest of State) under Section 8 MRC Act · Delhi — Rent Controller under Section 27 DRC Act · Karnataka — Court of Small Causes / Civil Judge as Rent Controller under Section 21 KRA · West Bengal — Civil Judge (Junior Division) under Section 21 WBPT Act · UP — Munsif / Civil Judge under Section 30 UP Act · AP/Telangana — Rent Controller under Section 9"
+typical_forum: "Maharashtra — Court of Small Causes (Mumbai) / Civil Judge as Rent Controller (rest of State) under Section 8 MRC Act · Delhi — Rent Controller under Section 27 DRC Act · Karnataka — Court of Small Causes / Civil Judge as Rent Controller under Section 21 KRA · West Bengal — Controller of Rent under Section 21 WBPT Act · UP — Munsif / Civil Judge under Section 30 UP Act · AP/Telangana — Rent Controller under Section 9"
 typical_court_fee: "Fixed application fee per State Court Fees Act / Rent Act Rules — typically nominal (Rs. 25-100)."
 operative_paragraphs:
   - "Tenancy recital — *'It is most respectfully submitted that the Applicant is the lawful tenant of the premises bearing No. [_____] situate at [_____] (hereinafter \"the suit premises\"), under the Respondent / Landlord at a monthly rent of Rs. [_____] payable on or before the [___] day of each English calendar month for the month then ended.'*"
@@ -24,7 +24,7 @@ operative_paragraphs:
   - "Tender particulars — *'The Applicant tendered the rent for the month of [_____] amounting to Rs. [_____] to the Respondent on [date] by [mode — cash with witness / cheque / money order / demand draft / NEFT to last-known account / etc.], which tender was refused / returned / not accepted by the Respondent. Documentary evidence of the said tender and refusal is annexed hereto and marked as Annexure [_____].'*"
   - "Deposit prayer — *'The Applicant tenders herewith the monthly rent for the month(s) of [_____] amounting to Rs. [_____] for deposit with this Hon'ble Court under Section 8 of the Maharashtra Rent Control Act 1999 [or State equivalent], and undertakes to continue depositing the monthly rent regularly on or before the [___] day of each succeeding month during the pendency of any dispute between the Applicant and the Respondent.'*"
   - "Notice prayer — *'The Applicant prays that notice of this application and of every deposit made hereunder may be issued to the Respondent at the address [_____] by registered post acknowledgement due, to enable the Respondent to withdraw the deposit without prejudice to the rights of either party.'*"
-  - "Prayer — *'It is therefore most respectfully prayed that this Hon'ble Court may be pleased to: (a) accept the deposit of Rs. [_____] tendered herewith as deposit of rent under Section 8 of the Maharashtra Rent Control Act 1999 [or State equivalent]; (b) issue notice to the Respondent of the deposit; (c) permit the Applicant to continue depositing the monthly rent regularly during the pendency of the dispute; (d) declare that such deposits constitute valid discharge of the Applicant s liability to pay rent; and (e) pass such further and other orders as this Hon'ble Court may deem fit and proper.'*"
+  - "Prayer — *'It is therefore most respectfully prayed that this Hon'ble Court may be pleased to: (a) accept the deposit of Rs. [_____] tendered herewith as deposit of rent under Section 8 of the Maharashtra Rent Control Act 1999 [or State equivalent]; (b) issue notice to the Respondent of the deposit; (c) permit the Applicant to continue depositing the monthly rent regularly during the pendency of the dispute; (d) declare that such deposits constitute valid discharge of the Applicant's liability to pay rent; and (e) pass such further and other orders as this Hon'ble Court may deem fit and proper.'*"
 statutory_anchors:
   - "Section 8 Maharashtra Rent Control Act 1999"
   - "Section 27 Delhi Rent Control Act 1958"
@@ -33,10 +33,10 @@ statutory_anchors:
   - "Section 30 UP Urban Buildings Act 1972"
   - "Section 9 AP/Telangana Buildings Control Act 1960"
 registration_position: "Not applicable."
-notice_requirement: "Statutory notice / intimation of every deposit issued by Court to Respondent under State Act Rules + Applicant s independent intimation by registered post AD."
+notice_requirement: "Statutory notice / intimation of every deposit issued by Court to Respondent under State Act Rules + Applicant's independent intimation by registered post AD."
 v_dhanapal_chettiar_check: "Not applicable — rent-deposit mechanism is exclusively under the State Rent Act."
 bharatiya_sakshya_check: "Tender evidence (witness affidavits, money-order receipts, returned cheques, NEFT transaction records, email / WhatsApp screenshots of refusal), tenancy agreement / past rent receipts, landlord-refusal correspondence — all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits. Electronic records (NEFT / UPI / email) require Section 63 BSA certificate."
-protection_position: "Continuous and regular deposit under Section 8 MRC Act protects tenant against eviction on the ground of non-payment of rent under Section 16(1)(a) MRC Act / Section 14(1)(a) DRC Act / equivalent. Deposit must be REGULAR (within statutory due dates) and CONTINUOUS (every month without break) — irregular / sporadic deposits do NOT afford protection."
+protection_position: "Continuous and regular deposit under Section 8 MRC Act protects tenant against eviction on the ground of non-payment of rent under Section 15 MRC Act / Section 14(1)(a) DRC Act / equivalent. Deposit must be REGULAR (within statutory due dates) and CONTINUOUS (every month without break) — irregular / sporadic deposits do NOT afford protection."
 ```
 
 ## Statutory framework summary
@@ -74,7 +74,7 @@ Each ground must be supported by specific factual pleading with documentary evid
 3. Court issues notice of deposit to landlord at address furnished by tenant
 4. Landlord may:
    - Withdraw the deposit "without prejudice" (no surrender of rights to contest tenancy / rent quantum / eviction grounds)
-   - File objections challenging the validity of deposit / the tenant s tendered amount / the tenant s ground for deposit
+   - File objections challenging the validity of deposit / the tenant's tendered amount / the tenant's ground for deposit
    - Ignore the notice (deposit continues to accrue with Court)
 5. Tenant must continue depositing every month on or before the prescribed due date
 6. Default in continuous deposit defeats the protection
@@ -99,7 +99,7 @@ The Section 8 MRC Act / Section 27 DRC Act / equivalent protection against non-p
 - Deposits are for the FULL admitted rent (not partial)
 - Deposits include all permitted increases / amenity charges where lawfully due
 
-Sporadic / partial / delayed deposits do NOT afford protection. The Drafter pleads the tenant s commitment to regular continuous deposit and counsels the tenant on calendar discipline.
+Sporadic / partial / delayed deposits do NOT afford protection. The Drafter pleads the tenant's commitment to regular continuous deposit and counsels the tenant on calendar discipline.
 
 ## Distinct from rent-control deposit pendente lite
 
@@ -116,7 +116,7 @@ The two mechanisms operate at different stages and serve different functions; th
 2. **Tendered amount short** — landlord pleads deposit is partial / does not include permitted increases / amenity charges / cesses.
 3. **No bona fide dispute** — landlord pleads no genuine refusal / dispute; the deposit application is pretextual.
 4. **Deposit delayed / irregular** — landlord pleads break in continuity; protection lost.
-5. **Premises sold / landlord changed** — fresh deposit application required under new landlord s name.
+5. **Premises sold / landlord changed** — fresh deposit application required under new landlord's name.
 6. **Heirship dispute fabricated** — landlord pleads heirship dispute is fictitious; identity of recipient was clear.
 
 The Drafter pre-empts these by: (a) precise tender particulars with witness / postal / electronic evidence; (b) full-amount deposit including admitted permitted increases; (c) regular calendar reminders to tenant for continuous deposit; (d) documentary support for refusal / dispute trigger; (e) updating application when landlord changes (sale / partition / heirship resolution). The Overseer surfaces residual gaps for the advocate's review.

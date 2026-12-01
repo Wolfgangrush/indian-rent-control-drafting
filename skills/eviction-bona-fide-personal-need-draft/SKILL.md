@@ -1,6 +1,6 @@
 ---
 name: eviction-bona-fide-personal-need-draft
-description: Draft an Eviction Petition on the ground of BONA FIDE PERSONAL NEED / REQUIREMENT FOR OWN OCCUPATION under Section 16(1)(g) of the Maharashtra Rent Control Act 1999, Section 14(1)(e) of the Delhi Rent Control Act 1958 (with the Section 25B summary-procedure overlay where applicable), Section 21(1)(a) of the UP Urban Buildings Act 1972 (release application before the Prescribed Authority), Section 27(2)(r) of the Karnataka Rent Act 2001, Section 6(1)(f) of the West Bengal Premises Tenancy Act 1997, and Section 10(3) of the AP / Telangana Buildings Control Act 1960. Encodes the bona-fide-need ingredients (landlord requires the premises for self / family member / dependent relative; no other reasonably suitable accommodation; need is honest, real, and not a mere desire), the comparative-hardship discipline under Section 14(6) DRC Act / Section 16(2) MRC Act / equivalent, the Section 25B DRC summary procedure (leave-to-defend stage), and the binding SCC framework (Ragavendra Kumar v. Firm Prem Machinary (2000) 1 SCC 679; Akhileshwar Kumar v. Mustaqim (2003) 1 SCC 75; Sait Nagjee Purushotham (2005) 8 SCC 252; Joginder Pal v. Naval Kishore Behal (2002) 5 SCC 397). Auto-fires on "draft eviction petition bona fide need", "draft eviction bona fide personal need", "draft eviction own use", "draft RAE bona fide", and similar trigger phrases.
+description: Draft an Eviction Petition on the ground of BONA FIDE PERSONAL NEED / REQUIREMENT FOR OWN OCCUPATION under Section 16(1)(g) of the Maharashtra Rent Control Act 1999, Section 14(1)(e) of the Delhi Rent Control Act 1958 (with the Section 25B summary-procedure overlay where applicable), Section 21(1)(a) of the UP Urban Buildings Act 1972 (release application before the Prescribed Authority), Section 27(2)(r) of the Karnataka Rent Act 2001, Section 6(1)(f) of the West Bengal Premises Tenancy Act 1997, and Section 10(3) of the AP / Telangana Buildings Control Act 1960. Encodes the bona-fide-need ingredients (landlord requires the premises for self / family member / dependent relative; no other reasonably suitable accommodation; need is honest, real, and not a mere desire), the comparative-hardship discipline under Section 16(2) MRC Act / equivalent (and the Section 14(6) DRC Act 5-year bar on landlords acquiring by transfer), the Section 25B DRC summary procedure (leave-to-defend stage), and the binding SCC framework (Ragavendra Kumar v. Firm Prem Machinary (2000) 1 SCC 679; Akhileshwar Kumar v. Mustaqim (2003) 1 SCC 75; Sait Nagjee Purushotham (2005) 8 SCC 252; Joginder Pal v. Naval Kishore Behal (2002) 5 SCC 397). Auto-fires on "draft eviction petition bona fide need", "draft eviction bona fide personal need", "draft eviction own use", "draft RAE bona fide", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -27,7 +27,7 @@ operative_paragraphs:
   - "Prayer — *'It is therefore most respectfully prayed that this Hon'ble Court may be pleased to: (a) pass a decree for eviction directing the Respondent to quit, vacate, and deliver vacant and peaceful possession of the suit premises to the Petitioner on the ground of bona fide personal requirement; (b) award mesne profits at the prevailing market rate from the date of the petition until vacant possession is delivered; (c) award costs of the petition; and (d) pass such further and other orders as this Hon'ble Court may deem fit and proper.'*"
 statutory_anchors:
   - "Section 16(1)(g) read with Section 16(2) Maharashtra Rent Control Act 1999"
-  - "Section 14(1)(e) read with Section 14(6) Delhi Rent Control Act 1958"
+  - "Section 14(1)(e) read with Section 14(6) (5-year transfer-acquisition restriction) Delhi Rent Control Act 1958"
   - "Section 25B Delhi Rent Control Act 1958 (summary procedure — SOLELY on bona-fide ground)"
   - "Section 21(1)(a) UP Urban Buildings Act 1972 (release application before Prescribed Authority)"
   - "Section 27(2)(r) Karnataka Rent Act 2001"
@@ -44,7 +44,7 @@ section_25B_summary_procedure: "DRC Act Section 25B — summary procedure availa
 - **Section 16(1)(g) MRC Act 1999** — Eviction lies where the premises are reasonably and bona fide required by the landlord for occupation by himself or by any person for whose benefit the premises are held, or where the landlord is a trustee of a public charitable trust, that the premises are required for occupation for the purposes of the trust.
 - **Section 16(2) MRC Act 1999** — Comparative-hardship test — no decree for eviction shall be passed if the Court is satisfied that, having regard to all the circumstances of the case including the question whether other reasonable accommodation is available for the landlord or the tenant, greater hardship would be caused by passing the decree than by refusing to pass it.
 - **Section 14(1)(e) DRC Act 1958** — Premises let for residential purposes are required bona fide by the landlord for occupation as a residence for himself or any member of his family dependent on him, and that he has no other reasonably suitable residential accommodation.
-- **Section 14(6) DRC Act 1958** — Comparative hardship (Delhi equivalent).
+- **Section 14(6) DRC Act 1958** — 5-year bar prohibiting a landlord who acquired the premises by transfer from applying for eviction under Section 14(1)(e) within 5 years from the date of acquisition (DRC Act has no separate statutory comparative-hardship clause akin to Section 16(2) MRC Act).
 - **Section 25B DRC Act 1958** — Summary procedure when eviction is sought SOLELY on Section 14(1)(e), Section 14A, or Section 14B-D. Tenant must seek leave to defend within 15 days.
 - **Section 21 UP Urban Buildings Act 1972** — Release application before Prescribed Authority. Distinct from regular suit. Land-and-building owner-tenant equation tested with sympathy to landlord-need + comparative hardship.
 
@@ -69,7 +69,7 @@ The "dependent family member" includes — Hindu Undivided Family (HUF) constitu
 
 ## Comparative-hardship framework
 
-The comparative-hardship inquiry under Section 14(6) DRC Act / Section 16(2) MRC Act / equivalent requires:
+The comparative-hardship inquiry under Section 16(2) MRC Act / Section 21(8) UP Act / equivalent State-Act provisions requires:
 
 - Landlord's existing accommodation (size, location, suitability)
 - Family size and changed circumstances

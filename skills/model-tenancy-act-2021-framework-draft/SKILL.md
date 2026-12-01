@@ -19,9 +19,9 @@ role_party_2: Respondent (counter-party)
 typical_forum: "Rent Authority — Section 5 MTA (administrative + standard-rent fixation + security-deposit + minor disputes) · Rent Court — Section 6 MTA (eviction petitions + damages + recovery of arrears) · Rent Tribunal — Section 7 MTA (appeals from Rent Court orders + revisional jurisdiction). Each State that adopts MTA constitutes its own Rent Authority / Court / Tribunal — verify state-specific notification before filing."
 typical_court_fee: "Per State Rules framed under MTA adoption notification — typically nominal for Rent Authority applications; ad valorem for Rent Court money-claims."
 operative_paragraphs:
-  - "Cause title — *'BEFORE THE HON BLE [Rent Authority / Rent Court / Rent Tribunal] AT [____] — CASE NO. [____] OF [____] — Applicant: [Party] — Respondent: [Party] — APPLICATION / PETITION UNDER THE MODEL TENANCY ACT 2021 AS ADOPTED IN THE STATE OF [____]'*"
+  - "Cause title — *'BEFORE THE HON'BLE [Rent Authority / Rent Court / Rent Tribunal] AT [____] — CASE NO. [____] OF [____] — Applicant: [Party] — Respondent: [Party] — APPLICATION / PETITION UNDER THE MODEL TENANCY ACT 2021 AS ADOPTED IN THE STATE OF [____]'*"
   - "Adoption + jurisdiction recital — *'It is most respectfully submitted that the State of [____] has adopted the Model Tenancy Act 2021 vide Notification dated [____] / Act No. [____] of [____], with effect from [____], and the present matter is governed by the said Act read with the Rules framed thereunder.'*"
-  - "Tenancy recital — *'The premises bearing No. [____] situate at [____] (hereinafter \"the tenancy premises\") were let by the Petitioner / Landlord to the Respondent / Tenant by a written tenancy agreement dated [____] (annexed as Annexure A) at a monthly rent of Rs. [____] for a term of [____] months / years, with a security deposit of Rs. [____] equivalent to [____] months rent (within the Section 24 MTA cap of 2 months for residential / 6 months for non-residential). The said tenancy agreement was duly registered with the Rent Authority at [____] on [____] within the 2-month period prescribed under Section 4 MTA, bearing Registration Number [____].'*"
+  - "Tenancy recital — *'The premises bearing No. [____] situate at [____] (hereinafter \"the tenancy premises\") were let by the Petitioner / Landlord to the Respondent / Tenant by a written tenancy agreement dated [____] (annexed as Annexure A) at a monthly rent of Rs. [____] for a term of [____] months / years, with a security deposit of Rs. [____] equivalent to [____] months' rent (within the Section 24 MTA cap of 2 months for residential / 6 months for non-residential). The said tenancy agreement was duly registered with the Rent Authority at [____] on [____] within the 2-month period prescribed under Section 4 MTA, bearing Registration Number [____].'*"
   - "Cause of action — *'The cause of action for the present petition arose on [____] when [eviction ground occurred / standard-rent dispute crystallised / security-deposit was wrongfully withheld / etc.]. The relevant facts are: (i) [____]; (ii) [____]; (iii) [____].'*"
   - "Forum jurisdiction recital — *'This Hon'ble [Rent Authority / Rent Court / Rent Tribunal] has jurisdiction under Section [5 / 6 / 7] of the Model Tenancy Act 2021 to entertain and decide the present matter, the premises being situate within the territorial jurisdiction of this Hon'ble Forum and the subject-matter falling within the powers conferred under the said Section.'*"
   - "Statutory ground — *'The Petitioner relies on Section 32(1)([____]) of the Model Tenancy Act 2021 [for eviction matters] / Section 24(2) [for security-deposit disputes] / Section [____] [for the specific relief sought]. The ingredients of the said ground are made out as follows: (i) [____]; (ii) [____]; (iii) [____].'*"
@@ -54,13 +54,13 @@ forum_distinction: "RENT AUTHORITY (administrative) — registration of tenancy,
 - **Section 6 MTA 2021** — Rent Court — constituted by State Government; judicial court (typically Civil Judge designated); exclusive jurisdiction over eviction + damages + recovery + breach of tenancy.
 - **Section 7 MTA 2021** — Rent Tribunal — appellate forum from Rent Court orders; typically District Judge or specialised tribunal.
 - **Section 24 MTA 2021** — Security deposit shall not exceed:
-  - TWO months rent for residential premises
-  - SIX months rent for non-residential premises
+  - TWO months' rent for residential premises
+  - SIX months' rent for non-residential premises
   - Excess collected = refundable forthwith
   - Security deposit to be returned within ONE month of tenant vacating, subject to lawful deductions for damages / dues
 - **Section 32 MTA 2021** — Eviction grounds (exhaustive):
   - (a) Failure to pay rent for arrears period
-  - (b) Sub-letting without landlord s consent
+  - (b) Sub-letting without landlord's consent
   - (c) Breach of essential term of tenancy
   - (d) Use of premises for purpose other than tenancy use
   - (e) Causing damage / nuisance
@@ -75,7 +75,7 @@ forum_distinction: "RENT AUTHORITY (administrative) — registration of tenancy,
   - Limited adjournments
 - **Section 41 MTA 2021** — Appellate procedure:
   - Appeal to Rent Tribunal within 30 days
-  - Tribunal s decision typically final; further challenge by writ petition under Article 226 / 227
+  - Tribunal's decision typically final; further challenge by writ petition under Article 226 / 227
 
 ## State adoption status (as at 2026-05-17)
 
@@ -121,8 +121,8 @@ The written agreement MUST be registered with the Rent Authority within 2 months
 
 ## Security-deposit discipline (Section 24 MTA)
 
-- Maximum 2 months rent for RESIDENTIAL premises
-- Maximum 6 months rent for NON-RESIDENTIAL premises
+- Maximum 2 months' rent for RESIDENTIAL premises
+- Maximum 6 months' rent for NON-RESIDENTIAL premises
 - Excess collected is refundable forthwith
 - Deposit to be returned within 1 month of tenant vacating
 - Lawful deductions only — for unpaid rent / damages / utility dues

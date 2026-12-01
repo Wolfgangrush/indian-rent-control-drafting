@@ -11,6 +11,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install -r requirements.txt pytest ruff==0.15.22
       - name: Validate plugin.json schema
         run: |
           python3 -c "
@@ -29,4 +36,10 @@ jobs:
               sys.exit(1)
           print(f\"✔ plugin.json valid: {p[\"name\"]}@{p[\"version\"]}\")
           "
+      - name: Check bash script syntax
+        run: bash -n skills/_rent_control_drafting_base/pair_md_to_docx.sh
+      - name: Lint Python files
+        run: ruff check skills/_rent_control_drafting_base/ tests/
+      - name: Run test suite
+        run: pytest -v
 

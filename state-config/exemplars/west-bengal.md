@@ -6,10 +6,12 @@
 - **Replaces:** West Bengal Premises Tenancy Act 1956 (transitional provisions for continuing tenancies)
 
 ## Forum nomenclature
-- **First instance (Kolkata):** `BEFORE THE CONTROLLER OF RENT AT KOLKATA`
-- **First instance (mofussil / other districts):** `BEFORE THE CONTROLLER, [PLACE]`
-- **Appellate:** Appellate Authority constituted under Section 30 of the 1997 Act (District Judge or Additional District Judge)
-- **Revisional:** High Court of Calcutta — Article 227 of the Constitution
+- **First instance (eviction suits under Section 6, post-2005 amendment):** `IN THE COURT OF THE CIVIL JUDGE (JUNIOR DIVISION) AT [PLACE]` (or competent Civil Judge having pecuniary jurisdiction)
+- **First instance (fair rent fixation under Sections 17–22 and rent deposit under Section 21 — Kolkata):** `BEFORE THE CONTROLLER OF RENT AT KOLKATA`
+- **First instance (fair rent / rent deposit — mofussil / other districts):** `BEFORE THE CONTROLLER, [PLACE]`
+- **Appellate (eviction decrees of Civil Judge):** District Judge (under CPC / Bengal, Agra and Assam Civil Courts Act)
+- **Appellate (Controller orders):** West Bengal Land Reforms and Tenancy Tribunal under Section 43 of the 1997 Act
+- **Revisional:** High Court of Calcutta — Article 227 of the Constitution / Section 115 CPC (for Civil Judge orders)
 
 ## Eviction grounds (section-by-section)
 
@@ -26,8 +28,8 @@
 | 6(1)(i) | Illegal / immoral purpose | Use for illegal or immoral purpose |
 | 6(1)(j) | Structural alteration | Without landlord's written consent |
 | 6(1)(k) | Non-occupation | Premises not occupied without reasonable cause |
-| 6(1)(l)-(p) | Other statutory grounds | Including change of user, breach of tenancy condition, premises required by trust/corporate landlord, etc. |
-| 6(1)(o) | Illegal user | Continued illegal user despite notice |
+| 6(1)(l)-(p) | Other statutory grounds | Including illegal/unauthorised user, breach of tenancy condition, premises required by trust/corporate landlord, etc. |
+*(Verify exact Section 6(1) sub-clause letters against the amended West Bengal Premises Tenancy Act 1997 bare Act before filing.)*
 
 ## Section 106 TPA notice position
 - **REQUIRED.** The West Bengal Premises Tenancy Act 1997 does NOT displace the requirement of notice under Section 106 of the Transfer of Property Act 1882.

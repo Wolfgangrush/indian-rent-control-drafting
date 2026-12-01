@@ -18,23 +18,23 @@ If empty, ask: "Which case folder? (provide path)"
 | Stage | Agent | Input | Output |
 |-------|-------|-------|--------|
 | 1 | Reader | case folder + laws/ subfolder | case-facts.md |
-| 2 | Format | case-facts.md + bench-config / case-config | format-shell.md |
-| 3 | Drafter | case-facts.md + format-shell.md | draft-v1.docx |
-| 4 | Verifier | draft-v1.docx + case-facts.md | verification-report.md |
-| 5 | Refiner | draft-v1.docx + verification-report.md | draft-v2.docx |
-| 6 | Overseer | draft-v2.docx (opposing-counsel lens) | opposing-notes.md + final-draft.docx |
+| 2 | Format | case-facts.md + case-config.md + state-config/exemplars/<state>.md | format-shell.md |
+| 3 | Drafter | case-facts.md + format-shell.md | draft-v1.md + draft-v1.docx |
+| 4 | Verifier | draft-v1.md + case-facts.md | verification-report.md |
+| 5 | Refiner | draft-v1.md + verification-report.md + case-facts.md | draft-v2.md + draft-v2.docx |
+| 6 | Overseer | draft-v2.md + draft-v2.docx (opposing-counsel lens) | opposing-notes.md + final-draft.md + final-draft.docx |
 
 ## Execution
 
-Run each stage by invoking the matching slash command in sequence. For each:
+Run each stage by invoking the matching slash command in sequence (Stages 4–6 are optional QC layers; Stage 3 is the default exit point for routine pleadings). For each:
 1. State which stage you are entering ("Stage 1/6 — Reader")
-2. Invoke the agent (or inline the canonical spec from `agents/<name>/<name>.md`)
+2. Invoke the agent (or inline the canonical spec from `agents/<name>/<name>.md`, resolving any `${CLAUDE_PLUGIN_ROOT}/...` paths relative to `$(pwd)` since `${CLAUDE_PLUGIN_ROOT}` is unset in Gemini CLI)
 3. Wait for completion, verify output file exists
 4. Hand off to next stage
 
 **STOP conditions** (any stage):
 - Reader: missing required law PDF → STOP, ask user to supply
-- Format: bench-config / case-config missing or incomplete → STOP, ask
+- Format: `case-config.md` or matching `state-config/exemplars/<state>.md` missing or incomplete → STOP, ask
 - Verifier: hallucinated dates / fabricated citations / orphan annexure markers detected → STOP, do NOT proceed to Refiner until Drafter re-runs with corrections
 - Overseer: attackable defect in prayer / contradictory facts / missing limb of argument → flag for user review before final-draft.docx ships
 
@@ -46,9 +46,10 @@ Run each stage by invoking the matching slash command in sequence. For each:
 
 ## Privacy posture
 
-This pipeline runs on Gemini cloud. **Mandatory before running on real client matters:**
+Case documents you load into `<case-folder>/` are sent to Google's Gemini servers, which see real names, numbers, and figures. The `[Placeholder]` labels in `case-facts.md` are a drafting aid, **not** a privacy control. **Mandatory before running on real client matters:**
 - Gemini PAID tier (free tier sends prompts to training — BCI Rule 17 breach)
-- OR run on local Ollama via the parent `ailawfirm-india` CLI (config switch)
+- OR use a local model (if you configure one)
+- If confidentiality requires it, remove or mask client identifiers before loading documents (the separate `pseudonymisation-gateway` repository can be used by hand as an optional manual step).
 
 For templates / study / non-client work: Gemini paid OR free is fine.
 

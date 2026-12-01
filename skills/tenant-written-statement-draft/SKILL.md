@@ -1,6 +1,6 @@
 ---
 name: tenant-written-statement-draft
-description: Draft a Tenant's Written Statement in an Eviction Petition / Recovery Suit, under Order VIII of the Code of Civil Procedure 1908 read with the applicable State Rent Control Act tenant-protection provisions, with cross-reference to Damadilal v. Parashram (1976) 4 SCC 645 (statutory tenant has heritable estate; not a mere personal right) and Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683 (statutory tenancy is heritable; heirs entitled to continue tenancy on tenant s death). Encodes the THREE-TIER STRUCTURE — (1) Preliminary Objections (jurisdiction, maintainability, limitation, Section 106 TPA notice infirmity, pecuniary jurisdiction); (2) Para-by-para reply to the Petition s allegations; (3) Additional Pleas / Affirmative Defences (statutory tenancy, deposit-protection under Section 8 MRC Act, comparative-hardship, sub-tenant denial, landlord-acquiescence, sham-need, fair-rent already fixed). Encodes ground-specific defences mirror-imaging each eviction ground: NON-PAYMENT → deposit-protection / Section 14(2) DRC protection / Section 20(4) UP protection; BONA-FIDE-NEED → no-other-accommodation + comparative-hardship + sham; SUB-LETTING → no-consideration / family-member / acquiescence; NUISANCE → unsubstantiated / landlord-instigated; DAMAGE → wear-and-tear / landlord neglect. Auto-fires on "draft tenant written statement", "draft WS rent control", "draft written statement eviction", "draft defence eviction petition", and similar trigger phrases.
+description: Draft a Tenant's Written Statement in an Eviction Petition / Recovery Suit, under Order VIII of the Code of Civil Procedure 1908 read with the applicable State Rent Control Act tenant-protection provisions, with cross-reference to Damadilal v. Parashram (1976) 4 SCC 645 (statutory tenant has heritable estate; not a mere personal right) and Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683 (statutory tenancy is heritable; heirs entitled to continue tenancy on tenant's death). Encodes the THREE-TIER STRUCTURE — (1) Preliminary Objections (jurisdiction, maintainability, limitation, Section 106 TPA notice infirmity, pecuniary jurisdiction); (2) Para-by-para reply to the Petition's allegations; (3) Additional Pleas / Affirmative Defences (statutory tenancy, deposit-protection under Section 8 MRC Act, comparative-hardship, sub-tenant denial, landlord-acquiescence, sham-need, fair-rent already fixed). Encodes ground-specific defences mirror-imaging each eviction ground: NON-PAYMENT → deposit-protection / Section 14(2) DRC protection / Section 20(4) UP protection; BONA-FIDE-NEED → no-other-accommodation + comparative-hardship + sham; SUB-LETTING → no-consideration / family-member / acquiescence; NUISANCE → unsubstantiated / landlord-instigated; DAMAGE → wear-and-tear / landlord neglect. Auto-fires on "draft tenant written statement", "draft WS rent control", "draft written statement eviction", "draft defence eviction petition", and similar trigger phrases.
 allowed-tools: Read, Write, Edit, Bash, Glob
 ---
 
@@ -22,7 +22,7 @@ operative_paragraphs:
   - "Cause title — *'IN THE COURT OF [____] AT [____] / R.A.E. NO. [____] OF [____] — Petitioner: [Landlord] / Respondent: [Tenant] — WRITTEN STATEMENT FILED BY THE RESPONDENT'*"
   - "Preliminary objection — jurisdiction — *'The present petition is not maintainable as framed and is liable to be dismissed in limine on the following preliminary grounds: (i) This Hon'ble Court lacks pecuniary / territorial / subject-matter jurisdiction in that [_____]; (ii) The petition is barred by the law of limitation in that the cause of action arose more than [period] prior to the institution of the petition; (iii) The statutory notice under Section [_____] of the [State Act] / Section 106 TPA is defective / not served in accordance with law in that [_____]; (iv) Necessary parties [_____] have not been joined, rendering the petition bad for non-joinder.'*"
   - "Para-by-para reply — *'PARA-WISE REPLY TO THE PETITION — Para 1: The contents of paragraph 1 of the petition relating to title / ownership of the suit premises are denied for want of knowledge, and the Petitioner is put to strict proof thereof. Para 2: The contents of paragraph 2 relating to monthly rent are admitted to the extent that the Respondent is a tenant of the suit premises but the quantum of rent stated as Rs. [____] is excessive and beyond the standard rent of Rs. [____] determinable under Section 7 MRC Act 1999, and a Standard Rent Application bearing No. [____] is pending in this Hon'ble Court [annexed as Annexure ____]. Para 3: [continue para-by-para]…'*"
-  - "Additional pleas / affirmative defences — *'WITHOUT PREJUDICE TO THE ABOVE, the Respondent submits the following additional pleas in answer to the petition: (i) Statutory tenancy — The Respondent has held the suit premises as a statutory tenant under the Maharashtra Rent Control Act 1999 since [date], and his rights are protected under the said Act notwithstanding determination of the contractual tenancy. (ii) Deposit-protection — The Respondent has regularly and continuously deposited the monthly rent under Section 8 MRC Act 1999 since [date], in case bearing No. [____] before [____], and is therefore not in default within the meaning of Section 16(1)(a) MRC Act. (iii) Comparative hardship — Greater hardship would be caused to the Respondent by passing the decree than to the Petitioner by refusing it [particulars: school-going children, no alternate accommodation, financial inability, business goodwill at premises]. (iv) Sham need — The Petitioner's alleged bona-fide need is sham and pretextual; the Petitioner owns [_____] other premises at [_____] which are reasonably suitable; the real motive is to re-let at higher rent / to sell vacant.'*"
+  - "Additional pleas / affirmative defences — *'WITHOUT PREJUDICE TO THE ABOVE, the Respondent submits the following additional pleas in answer to the petition: (i) Statutory tenancy — The Respondent has held the suit premises as a statutory tenant under the Maharashtra Rent Control Act 1999 since [date], and his rights are protected under the said Act notwithstanding determination of the contractual tenancy. (ii) Deposit-protection — The Respondent has regularly and continuously deposited the monthly rent under Section 8 MRC Act 1999 since [date], in case bearing No. [____] before [____], and is therefore not in default within the meaning of Section 15 MRC Act. (iii) Comparative hardship — Greater hardship would be caused to the Respondent by passing the decree than to the Petitioner by refusing it [particulars: school-going children, no alternate accommodation, financial inability, business goodwill at premises]. (iv) Sham need — The Petitioner's alleged bona-fide need is sham and pretextual; the Petitioner owns [_____] other premises at [_____] which are reasonably suitable; the real motive is to re-let at higher rent / to sell vacant.'*"
   - "Prayer — *'In view of the above, it is most respectfully prayed that this Hon'ble Court may be pleased to: (a) dismiss the petition with costs; (b) hold that no decree of eviction can be passed against the Respondent on any of the grounds pleaded; (c) hold that the Respondent is entitled to continue in the suit premises as a tenant under the [State Rent Control Act]; (d) award costs of these proceedings to the Respondent; and (e) pass such further and other orders as this Hon'ble Court may deem fit and proper.'*"
 statutory_anchors:
   - "Order VIII CPC (written statement, set-off, counter-claim, denial, etc.)"
@@ -32,8 +32,8 @@ statutory_anchors:
   - "Section 20(4) UP Urban Buildings Act 1972 (first-default tenant-protection)"
   - "Section 8 MRC Act 1999 / Section 27 DRC Act 1958 / equivalents (deposit-protection)"
 key_cases:
-  - "Damadilal v. Parashram (1976) 4 SCC 645 — Statutory tenancy creates a heritable estate, not merely a personal right; tenant s heirs entitled to continue."
-  - "Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683 — Statutory tenancy is heritable; on tenant s death, heirs entitled to continue tenancy under the State Rent Act protection."
+  - "Damadilal v. Parashram (1976) 4 SCC 645 — Statutory tenancy creates a heritable estate, not merely a personal right; tenant's heirs entitled to continue."
+  - "Gian Devi Anand v. Jeevan Kumar (1985) 2 SCC 683 — Statutory tenancy is heritable; on tenant's death, heirs entitled to continue tenancy under the State Rent Act protection."
 notice_requirement: "Not applicable — this is a defence pleading, not a notice."
 v_dhanapal_chettiar_check: "Where the Petitioner has issued ONLY a State Rent Act notice and relied on Dhanapal Chettiar (1979) 4 SCC 214, the Respondent may challenge the precise compliance with State Act notice ingredients. Where Petitioner has issued ONLY a Section 106 TPA notice without separate State Act notice, the Respondent may plead the notice is inadequate for the State Act ground."
 bharatiya_sakshya_check: "Deposit receipts, payment proofs (UPI / NEFT / cheque counterfoils), rent receipts pre-dispute, comparable-rent evidence for standard-rent counter, family-member dependence evidence for sub-letting denial, no-other-accommodation evidence for comparative-hardship — all to be marked as Bharatiya Sakshya Adhiniyam 2023 compliant exhibits. Verification under Order VI Rule 15 CPC."
@@ -45,7 +45,7 @@ bharatiya_sakshya_check: "Deposit receipts, payment proofs (UPI / NEFT / cheque 
 - **Order VIII Rule 2 CPC** — Defendant must specifically deny every material allegation; matters not specifically denied (except as to damages) are deemed admitted.
 - **Order VIII Rule 3 CPC** — Specific denial required for each material allegation.
 - **Order VIII Rule 5 CPC** — Specific denial; general / evasive denial deemed admission.
-- **Order VIII Rule 6 CPC** — Set-off — Defendant may claim ascertained sum payable by Plaintiff to Defendant against Plaintiff s claim.
+- **Order VIII Rule 6 CPC** — Set-off — Defendant may claim ascertained sum payable by Plaintiff to Defendant against Plaintiff's claim.
 - **Order VIII Rule 6A CPC** — Counter-claim — Defendant may set up a counter-claim against Plaintiff up to date of filing WS, treated as a cross-suit for procedural purposes.
 - **Order VI Rule 15 CPC** — Verification by the Defendant personally (or person acquainted with facts) signed and dated, distinguishing matters known of own knowledge vs. on information and belief.
 - **State Rent Act provisions** — tenant-protection ingredients per eviction ground.
@@ -80,7 +80,7 @@ The "without prejudice to the above" defences — even if Tiers 1 and 2 fail, th
 - **Deposit-protection** — Section 8 MRC Act / Section 27 DRC Act / equivalent
 - **Section 14(2) DRC Act / Section 20(4) UP Act first-default protection**
 - **Standard-rent dispute** — pending Standard Rent Application
-- **Comparative hardship** — Section 16(2) MRC Act / Section 14(6) DRC Act
+- **Comparative hardship** — Section 16(2) MRC Act / Section 21(8) UP Act (note: Section 14(6) DRC Act is the 5-year transfer-acquisition restriction)
 - **Acquiescence / waiver** — landlord knew and tacitly consented
 - **Sham need / mala fide** — Petitioner's real motive ulterior
 
@@ -91,13 +91,13 @@ The "without prejudice to the above" defences — even if Tiers 1 and 2 fail, th
 2. Tender made — landlord refused — annex tender evidence
 3. Deposit under Section 8 MRC Act — annex deposit receipts
 4. Section 14(2) DRC Act / Section 20(4) UP Act first-default protection invoked at first hearing
-5. Standard-rent dispute pending — landlord s demand exceeds standard rent
+5. Standard-rent dispute pending — landlord's demand exceeds standard rent
 6. Adjustment plea — security deposit / advance / amenity-charges set off
 
 ### Against BONA-FIDE-NEED eviction
 1. No other accommodation pleading is incomplete / false — landlord owns other premises (give particulars)
 2. Comparative hardship favours tenant — long tenancy, dependents, business goodwill
-3. Sham need — landlord s pattern of prior false petitions / re-letting earlier evictees
+3. Sham need — landlord's pattern of prior false petitions / re-letting earlier evictees
 4. Family-member not dependent — adult son independent, married daughter separately accommodated
 5. Section 25B DRC leave-to-defend affidavit filed with triable issues disclosed
 6. Premises not residential — Section 14(1)(e) DRC Act inapplicable
@@ -107,7 +107,7 @@ The "without prejudice to the above" defences — even if Tiers 1 and 2 fail, th
 2. Alleged sub-tenant is paying guest / caretaker — no exclusive possession
 3. Alleged sub-tenant is business partner / employee — common business use
 4. Landlord's oral consent / long acquiescence — waiver
-5. No consideration — utility bills in occupant s name out of convenience
+5. No consideration — utility bills in occupant's name out of convenience
 6. Inferential framework distinguishable — facts do not establish exclusive possession + consideration
 
 ### Against NUISANCE / DAMAGE eviction
@@ -125,7 +125,7 @@ The "without prejudice to the above" defences — even if Tiers 1 and 2 fail, th
 
 - A statutory tenant under State Rent Act is NOT a mere personal occupant; he has a HERITABLE estate
 - On determination of contractual tenancy, the State Rent Act protection vests an interest
-- On the statutory tenant s death, heirs entitled to continue the tenancy under the State Rent Act protection
+- On the statutory tenant's death, heirs entitled to continue the tenancy under the State Rent Act protection
 - Statutory tenancy can be defeated only on State Rent Act eviction grounds (not by lapse of contractual tenancy alone)
 
 The Drafter pleads statutory tenancy as a defence to any "expiry of contractual term" or "Section 106 TPA notice" eviction.
