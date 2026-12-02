@@ -34,7 +34,7 @@ jobs:
           if errors:
               print(\"\n\".join(errors))
               sys.exit(1)
-          print(f\"✔ plugin.json valid: {p[\"name\"]}@{p[\"version\"]}\")
+          print(f\"✔ plugin.json valid: {p['name']}@{p['version']}\")
           "
       - name: Check bash script syntax
         run: bash -n skills/_rent_control_drafting_base/pair_md_to_docx.sh
